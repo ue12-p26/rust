@@ -1,0 +1,11 @@
+Step 100
+2,3,UP
+   XX  
+  X  X 
+   X  X
+  X   X
+ XXX X 
+X  X   
+X  X   
+ X  X  
+  XX   
