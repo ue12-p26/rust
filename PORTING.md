@@ -64,18 +64,18 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   5ea1b32
-subject:  Resolve "Corrections after class 23.11.2026"
-date:     2026-12-01
+commit:   8d8244f
+subject:  Resolve "Random generators"
+date:     2026-12-02
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the second of a
+Previously caught up to ff540f0e (2026-11-27). This is the third of a
 batch of 19 queued upstream commits being ported one at a time; see
-items 74-75 below. 17 more commits remain queued after this one — the
+items 74-76 below. 16 more commits remain queued after this one — the
 MyST port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 5ea1b32..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 8d8244f..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -3963,3 +3963,29 @@ adding a `Circle` struct/impl and `let rect = ...; let circ = ...;` to
 this file's own setup cell, mirroring `trait_comptime_poly.md`'s
 equivalent instances (each page runs its own isolated kernel, so the
 definitions can't be shared between the two split files).
+
+### 76. New "Randomizing" chapter (`custom_rand.md`/`rand_crate.md`), `tuple_struct.md` gains a label, from `8d8244f`
+
+**New "Randomizing"** chapter (`chap_randomizing.md`, a plain,
+non-prefixed chapter — like "Testing"/"Bitwise operations"/
+"Documenting" — inserted as the first chapter of Proficiency, before
+"Design (i)"), with two new, fully executable (no `\DRAFT`/`\TODO`)
+pages:
+- `custom_rand.md` (`(chp-custom-rand)=`): implements a tiny
+  xorshift-style PRNG from scratch as a `RandGen(u64)` tuple struct,
+  seeded either explicitly or from the clock (`SystemTime`), with
+  `next()`/`range()` methods, matching `custom_rand.tex` exactly. Links
+  to [Tuple struct](#chp-tuple-struct), which gains a plain anchor
+  (`\label{chp:TupleStruct}` in `tuple_struct.tex`, now `(chp-tuple-struct)=`
+  in `tuple_struct.md`) to receive it.
+- `rand_crate.md` (`(chp-rand-crate)=`): the external [rand
+  crate](https://crates.io/crates/rand)'s `random_range()` free
+  function, for both integer and float ranges. Needs a `:dep rand =
+  "0.9"` setup cell (hidden, `remove-cell`), matching the existing
+  `:dep` precedent in `app_folders.md`/`tmp.md` for other
+  non-`std` crates; `0.9` is the crate's current major version and the
+  first to expose `random_range()` as a free function (earlier
+  versions only had the `Rng::gen_range()` method).
+
+**Execution bugs found and fixed during build verification**: none —
+this commit's two new pages built clean on the first attempt.

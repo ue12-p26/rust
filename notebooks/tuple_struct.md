@@ -9,11 +9,12 @@ kernelspec:
   language: rust
 ---
 
+(chp-tuple-struct)=
 # Tuple struct
 
 In *tuple structs*, the fields are *not* named but *indexed*.
 
-As an example, here is an `Rgb` tuple struct that defines an RGB color
+As an example, here is a `Rgb` tuple struct that defines an RGB color
 on 8-bit values. The declaration uses parenthesis instead of curly
 braces:
 

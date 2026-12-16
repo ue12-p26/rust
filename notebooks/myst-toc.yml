@@ -206,6 +206,11 @@ project:
     - title: Proficiency
       children:
 
+        - file: chap_randomizing.md
+          children:
+            - file: custom_rand.md
+            - file: rand_crate.md
+
         - file: chap_design_i.md
           children:
             - file: builder_pattern.md
