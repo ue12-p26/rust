@@ -64,21 +64,18 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   ff540f0
-subject:  Resolve "Correction after class 03-11-2026"
-date:     2026-11-27
+commit:   5ea1b32
+subject:  Resolve "Corrections after class 23.11.2026"
+date:     2026-12-01
 ```
 
-Previously caught up to e3e5ce9c (2026-11-04). This is the first of a
+Previously caught up to ff540f0e (2026-11-27). This is the second of a
 batch of 19 queued upstream commits being ported one at a time; see
-item 74 below for this one.
-
-This is the last commit on `origin/main` at the time of this porting
-pass (`myst` and `origin/main` point to the same commit), so the MyST
-port is fully caught up as of this pass.
+items 74-75 below. 17 more commits remain queued after this one — the
+MyST port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 94eb476..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 5ea1b32..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -3841,3 +3838,128 @@ drops 5 old exercise solutions (Rectangle area/square, Postal mail,
 Book, Square area) and gains 2 new ones (Point distance, Terminal),
 matching the new exercises added to `instance_methods.md` and
 `builder_setters.md` respectively.
+
+### 75. `match.md` splits into `match_int.md`/`match_enum.md`/`match_float.md`, `fct_main.md` moves to Project chapter, new "If/let \& co" and "Some generic tuple-structs" chapters, `tuple_struct.md`/`tagged_union.md` gain struct-variant content, from `5ea1b32`
+
+This commit also bumps the `common` submodule (`fdbfad7`→`e906033`:
+`f1f70b8`, `9bd5933`, `e906033` — Rogue hands-on content only,
+irrelevant to any `.tex` file touched here).
+
+**`match.md` splits into three files**, matching the new
+`match_int.tex`/`match_enum.tex`/`match_float.tex`:
+- `match_int.md` ("Match statement", keeps the `(chp-match)=` anchor)
+  gets new `## Basic usage`/`## As an expression` subsection headings
+  (previously untitled prose) and the "As an expression" example now
+  returns floats (`1.2`/`2.7`/`3.1`/`10.6`) instead of integers
+  (`1`/`2`/`3`/`10`) for each match arm. Two genuine upstream typos
+  fixed in the intro/"Missing cases" text: "to catch anythind" →
+  "anything", "must covered" → "must be covered".
+- `match_enum.md` ("Matching variants", ex-"With variants") and
+  `match_float.md` ("Matching floats", ex-"Handling floats", new
+  `(chp-match-floats)=` anchor, forward-declared defensively) are
+  pure section-title renames with no body changes.
+- **Duplicate-label bug found, not reproduced**: both `match_int.tex`
+  and `match_enum.tex` carry `\label{chp:Match}` (upstream copy-paste
+  leftover — LaTeX would silently resolve any `\autoref{chp:Match}` to
+  whichever compiles last). Ported with distinct anchors:
+  `match_int.md` keeps `chp-match` (preserving the existing inbound
+  link from `ranges.md`, which already targets `#chp-match` and needed
+  no edit despite `ranges.tex` itself renaming its own `\autoref` target
+  from `chp:Match` to a new, never-defined-anywhere-in-this-batch
+  `chp:MatchAny` — harmless on our side since the anchor we control
+  didn't need to change), `match_enum.md` gets the new, distinct
+  `chp-match-enum`.
+
+**`fct_main.md`** moves from the Basics "Functions (i)" chapter (now
+just `fct_def.md`/`fct_call.md`) to the end of the Proficiency "Project
+(i) - Organization & definition" chapter (after `project_toml.md`) —
+pure relocation, no content change.
+
+**New "Syntax (iv) - If/let & co"** chapter (`chap_syntax_iv_if_let.md`,
+Fundamentals, inserted between "Generic structures & functions" and
+"Option\<T\> & Vec\<T\>") holds `if_let.md`/`while_let.md`, pulled out
+of "Syntax (iii)" (which keeps its old title "If/let, match & co" even
+though it now holds only the three `match_*.md` files — upstream's own
+apparent oversight, left as-is since a chapter title's "correct"
+wording is an editorial call, not a code bug).
+
+**New "Types (viii) - Some generic tuple-structs"** chapter
+(`chap_types_viii_tuple_structs.md`, Fundamentals, last chapter of the
+part) holds two new draft stubs:
+- `reverse.md` (`Reverse<T>`, `(chp-reverse)=`): `\DRAFT` + one live
+  `\TODO{}` + a real (non-disabled) demo — sorting descending with
+  `sort_by_key(|&s| Reverse(s))` and flipping a `BinaryHeap` into a
+  min-heap.
+- `wrapping.md` (two sections in one file, `Wrapping<T>` /
+  `(chp-wrapping)=` and `Saturating<T>` / `(chp-saturating)=`, matching
+  `wrapping.tex` subfiling only once for both): each `\DRAFT` + one
+  live `\TODO{}` + a real demo. **Bug found and fixed**: the
+  `Saturating<T>` demo is a copy-paste of the `Wrapping<T>` one above
+  it, both in code (`Saturating(250u8) + Wrapping(10u8)` — mixing the
+  two distinct wrapper types, a type error) and in the trailing
+  comment (`// 4`, the *wrapping* result — `Saturating`'s own semantics
+  clamp instead of wrap, so `250u8 + 10u8` saturates to `255`, not
+  `4`). Ported as `Saturating(250u8) + Saturating(10u8); // 255`.
+  (Renumbers the three following Proficiency "Types" chapters:
+  Sequences `viii`→`ix`, Hashes `ix`→`x`, Trees `x`→`xi`.)
+
+**`tuple_struct.md`**: running example renamed `Color`→`Rgb` (matching
+the new upstream name — same 3-`u8` RGB shape). Gains a new
+`:::{danger} Ambiguity` box (a second tuple struct, `Rect(f64, f64)`,
+illustrating how positional-only fields invite width/height mix-ups)
+and a new `:::{note} Examples of tuple structs` box cross-referencing
+the three new draft stubs above.
+
+**`tagged_union.md`**: intro reworded with a new itemized list
+distinguishing *tuple-style* vs. *struct-style* enum variants (plus a
+mixed example), all three as `skip-execution`/`disabled` snippets. The
+running `MyError` example's `WrongSize(u16, u16)` variant becomes a
+struct-style `WrongSize { width: u16, height: u16 }`, and the whole
+example — previously a single `skip-execution`/`disabled` block — is
+now ported as a real executing `seq-start`/`seq-cont`/`seq-stop` chain
+(matching upstream's own switch from `[disable]` to `[start]`/`[cont]`/
+`[stop]`), including a `[cont,hide]` middle cell (a `for`/`match` over
+`&errors` that discards its result) ported as `:tags: [remove-cell]`
+so it still executes — and thus still gets checked by the build — but
+renders nothing, matching the "hide but still run" LaTeX semantics.
+
+**`sol_enum.md`**: the "Shapes area" solution's `Shape::Triangle`
+variant and its two call sites switch from positional
+`Triangle(f32, f32)` to the named-field `Triangle { base: f32, height:
+f32 }`, matching `sol_enum.tex`'s diff exactly.
+
+**`cloning.md`**: one-word grammar fix carried over verbatim ("may
+involves" → "may involve").
+
+**Execution bugs found and fixed during build verification** (none of
+these are upstream LaTeX issues — LaTeX never executes the code, so
+these only surface once a page is actually run against a live evcxr
+kernel): `borrowing.md` had three separate issues, all in content
+carried over from `ff540f0`'s initial write-up of this file — the
+"Defining a reference" example's top-level `let b = &a;` tried to
+persist a non-`'static` reference across the evcxr cell boundary;
+wrapping it in `{}` to scope it to a single cell then hit a *second*,
+genuine E0597 lifetime error, because its trailing expression `(a, b)`
+returned `b`, a reference to the block-local `a`, out of the block;
+and the pre-existing "Mutable reference" example had the exact same
+E0597 shape (returning bare `b` from a block where `b = &mut a` and
+`a` is block-local). All three fixed the same way: end the block with
+a `println!` of the reference instead of returning it as the trailing
+expression. `regular_struct.md`'s "Field Init Shorthand" example
+declared `let x = 2; let y = 18; let width = 200; let height = 300;`
+with no type annotation — each defaults to `i32`, but the `Rect`
+struct's fields are `i64`/`usize`, so building `r2` from them failed
+to compile; fixed by annotating each `let` with its target type.
+`trait_comptime_poly.md`'s "Returning a trait" example's final cell
+assigned `let s = double(rect);` at the top level, where `s`'s type is
+the opaque `impl Homothety + Surface + Perimeter` — not persistable
+across cells — fixed by wrapping the whole cell body in `{}`.
+`trait_runtime_poly.md` referenced `circ` and `rect` in two places
+(`print_surface(&circ);` and `surfaces.push(Box::new(rect))` /
+`Box::new(circ)`) without ever defining either — a leftover from
+splitting `trait_poly.tex`, whose "Compile-time polymorphism" section
+used to define both before this file dropped that section; fixed by
+adding a `Circle` struct/impl and `let rect = ...; let circ = ...;` to
+this file's own setup cell, mirroring `trait_comptime_poly.md`'s
+equivalent instances (each page runs its own isolated kernel, so the
+definitions can't be shared between the two split files).

@@ -49,6 +49,23 @@ impl Surface for Rectangle {
     self.width * self.height
   }
 }
+
+struct Circle {
+  radius: f64,
+}
+
+impl Surface for Circle {
+  fn area(&self) -> f64 {
+    std::f64::consts::PI * self.radius * self.radius
+  }
+}
+```
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+let rect = Rectangle { width: 3.45, height: 10.8 };
+let circ = Circle { radius: 6.7 };
 ```
 
 With *polymorphism*, our `Rectangle` can be seen as a `Surface` instead

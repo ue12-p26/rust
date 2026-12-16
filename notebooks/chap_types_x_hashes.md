@@ -1,5 +1,5 @@
 ---
-title: Types (ix) - Hashes
+title: Types (x) - Hashes
 ---
 
 :::{toc}

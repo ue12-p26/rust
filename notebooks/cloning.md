@@ -23,7 +23,7 @@ allows the *explicit copy* of an object through the use of the
 `clone()` method.
 
 Depending on the implementation of the `clone()` method, this operation
-may involves:
+may involve:
 
 - A *raw* copy of the memory. The memory zone where the data is stored
   is copied exactly bit by bit, without any knowledge of the data's

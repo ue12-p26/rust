@@ -263,7 +263,9 @@ Here is an example of usage with a `Rectangle` object:
 ```{code-cell} rust
 :class: seq-stop badges border
 
-let rect = Rectangle { width: 1.24, height: 2.78 };
-let s = double(rect);
-print_info(s);
+{
+  let rect = Rectangle { width: 1.24, height: 2.78 };
+  let s = double(rect);
+  print_info(s);
+}
 ```

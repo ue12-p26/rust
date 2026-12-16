@@ -113,7 +113,6 @@ project:
           children:
             - file: fct_def.md
             - file: fct_call.md
-            - file: fct_main.md
 
     - title: Fundamentals
       children:
@@ -125,9 +124,9 @@ project:
 
         - file: chap_syntax_iii_if_let_match.md
           children:
-            - file: if_let.md
-            - file: while_let.md
-            - file: match.md
+            - file: match_int.md
+            - file: match_enum.md
+            - file: match_float.md
 
         - file: chap_memory_ii_ownership.md
           children:
@@ -181,6 +180,11 @@ project:
             - file: gen_struct.md
             - file: gen_fct.md
 
+        - file: chap_syntax_iv_if_let.md
+          children:
+            - file: if_let.md
+            - file: while_let.md
+
         - file: chap_types_vi_option_vec.md
           children:
             - file: option.md
@@ -193,6 +197,11 @@ project:
             - file: str_bytes.md
             - file: str_raw.md
             - file: utf8.md
+
+        - file: chap_types_viii_tuple_structs.md
+          children:
+            - file: reverse.md
+            - file: wrapping.md
 
     - title: Proficiency
       children:
@@ -241,19 +250,20 @@ project:
           children:
             - file: project.md
             - file: project_toml.md
+            - file: fct_main.md
 
-        - file: chap_types_viii_sequences.md
+        - file: chap_types_ix_sequences.md
           children:
             - file: coll_intro.md
             - file: vec_deque.md
             - file: linked_list.md
 
-        - file: chap_types_ix_hashes.md
+        - file: chap_types_x_hashes.md
           children:
             - file: hashmap.md
             - file: hashset.md
 
-        - file: chap_types_x_trees.md
+        - file: chap_types_xi_trees.md
           children:
             - file: btreemap.md
             - file: btreeset.md

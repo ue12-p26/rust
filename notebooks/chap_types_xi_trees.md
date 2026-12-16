@@ -1,5 +1,5 @@
 ---
-title: Types (viii) - Sequences
+title: Types (xi) - Trees
 ---
 
 :::{toc}

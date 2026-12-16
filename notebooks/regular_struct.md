@@ -64,10 +64,10 @@ If we define the three following variables:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let x = 2;
-let y = 18;
-let width = 200;
-let height = 300;
+let x: i64 = 2;
+let y: i64 = 18;
+let width: usize = 200;
+let height: usize = 300;
 ```
 
 We can use them to create a `Rect` instance. The names of the variables,

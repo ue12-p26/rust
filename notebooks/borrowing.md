@@ -26,9 +26,11 @@ give:
 To create a reference we use the `&` operator:
 
 ```{code-cell} rust
-let a = 16;
-let b = &a;
-(a, b)
+{
+  let a = 16;
+  let b = &a;
+  println!("a={a}, b={b}");
+}
 ```
 
 :::{note} Reference interpretation
@@ -140,7 +142,7 @@ in order to be able to modify the value:
   let mut a = 16;
   let b = &mut a;
   *b = 20;
-  b
+  println!("{b}");
 }
 ```
 

@@ -92,7 +92,7 @@ enum Shape {
   Disk(f32),            // Radius
   Square(f32),          // Side length
   Rectangle(f32, f32),  // Side lengths
-  Triangle(f32, f32),   // Base length and Height
+  Triangle { base: f32, height: f32 },
 }
 ```
 
@@ -107,7 +107,7 @@ fn area(s: Shape) -> f32 {
     Shape::Disk(radius) => radius * radius * std::f32::consts::PI,
     Shape::Square(a) => a * a,
     Shape::Rectangle(a, b) => a * b,
-    Shape::Triangle(b, h) => b * h / 2.0,
+    Shape::Triangle { base: b, height: h } => b * h / 2.0,
   }
 }
 ```
@@ -120,7 +120,7 @@ Here are the results on each shape:
 println!("Disk: {}", area(Shape::Disk(3.0)));
 println!("Square: {}", area(Shape::Square(2.0)));
 println!("Rectangle: {}", area(Shape::Rectangle(2.0, 3.0)));
-println!("Triangle: {}", area(Shape::Triangle(2.0, 3.0)));
+println!("Triangle: {}", area(Shape::Triangle { base: 2.0, height: 3.0 }));
 ```
 
 ## Nuts price
