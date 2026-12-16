@@ -9,24 +9,33 @@ kernelspec:
   language: rust
 ---
 
-# Generic function
+# Generic functions
 
-Here is an example of a *generic* function. It takes a single parameter
-`T` and uses it to define the type of its single argument:
+Functions can also be generic. The declaration of a *generic* function
+is similar to generic enums and generic structs.
+
+## Definition
+
+The following example takes a single parameter `T` and uses it to
+define its single argument as an array slice of `T`s:
 
 ```{code-cell} rust
 fn get_length<T>(v: &[T]) -> usize {
   v.len()
 }
+```
 
+We can run it on any array:
+
+```{code-cell} rust
 let arr = [16, -10, 120];
 get_length(&arr)
 ```
 
-The previous function does not do anything useful, and thus does not put
-any constraint on the type `T`. Usually, we use `T` inside the function's
-code, like calling one of its methods or using an operator on it. This
-implies that `T` must provide some *abilities*.
+## Trait bound
+
+Putting a constaint on `T` allows us to define some required
+*abilities* and thus use special operators on methods on `T`.
 The following example needs the `T` type to be compared using the `>`
 operator. This implies that `T` must implement the `PartialOrd` trait.
 The function returns the highest element in an array of any type `T`:
@@ -76,7 +85,7 @@ values, which themselves were set to `i32` type, as it is the *default*
 integer type for Rust.
 :::
 
-Now we apply it on a list of characters:
+We can also apply it on a list of characters:
 
 ```{code-cell} rust
 :class: seq-stop badges border
@@ -88,24 +97,40 @@ Now we apply it on a list of characters:
 }
 ```
 
-:::{exercise} Getting an environment variable (★★★☆☆)
-:label: gen-fct-env-var
+## Constant parameter
+
+Here is an example of a generic function that turns each integer value
+of an array into its negative counterpart. It takes a generic integer
+parameter. The parameter is used inside the function's argument to
+accept an array of signed integers:
+
+```{code-cell} rust
+fn negate<const N: usize>(mut a: [i16;N]) -> [i16;N] {
+  for x in &mut a {
+    *x = -*x;
+  }
+  a
+}
+
+println!("{:?}", negate([15, 9, 15000]));
+println!("{:?}", negate([320, 4]));
+```
+
+:::{exercise} Bubble sort (★★★☆☆)
+:label: gen-fct-sort
 :enumerated: true
 
-Write a generic function that:
+Write a generic function executes the
+[Bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) on any array.
 
-- Takes the name of an environment variable. See
-  [Environment variables](#chp-envvars) about environment
-  variables.
-- Takes a default value.
-- Tries to read the environment variable's value and convert it into a
-  desired type.
-- Returns the value if found, otherwise returns the default value.
-
-Use this function to get the environment variables:
-
-- `HOST` (default value `"localhost"`).
-- `PORT` (default value `8080`).
+- Implement the [Bubble sort](https://en.wikipedia.org/wiki/Bubble_sort)
+  algorithm into a generic function.
+- The function must accept a slice array of type `T`.
+- Try to determine what trait boundaries we must require for `T`.
+- Create an array of integers and sort it with the function.
+- Create an enum type with multiple values.
+- Try to guess which traits this custom type must implement.
+- Create an array of this enum type and sort it with the function.
 :::
 
-[see solution](#gen-fct-env-var-solution)
+[see solution](#gen-fct-sort-solution)

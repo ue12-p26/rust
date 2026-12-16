@@ -13,19 +13,19 @@ kernelspec:
 # Vec type
 
 [Vec](https://doc.rust-lang.org/std/vec/struct.Vec.html) is a *generic*
-type for allocating a growable array in the heap memory.
+type (see [Generics chapter](#chp-generics) and
+[Generic structures](#chp-gen-struct)) for allocating a *growable array*
+in the *heap memory*.
 
-:::{note} Generic types
-Generic types are defined using one or more parameter types, allowing
-to define one type that can be specialized for one or more types.
-Containers like `Vec` are all generic types. This allows to construct,
-using a single type, containers of `f32`, of `f64`, of `i16`, of a
-custom type, etc.
-To know more about *generics*, see [Generics chapter](#chp-generics).
+We present here the basics of the `Vec` type and some of its methods in
+{numref}`tab-vec-methods`.
+
+:::{important} Access to array slice methods
+Thanks to [Deref](https://doc.rust-lang.org/std/ops/trait.Deref.html), we
+have also access to the methods of the array slice (see
+{numref}`tab-slice-methods`) that are applied on the internal stored
+array.
 :::
-
-We present here the basics of the `Vec` type and some of its methods. See
-{numref}`tab-vec-methods` for a more complete list of its methods.
 
 :::{list-table} Some methods of Vec
 :name: tab-vec-methods
@@ -144,45 +144,21 @@ elements of a vector:
 
 ```{code-cell} rust
 let v = vec![1, 2, 3];
-for e in v { // v is moved (see the warning below)
-  print!("{e}, ");
-}
-```
-
-The same can be done by obtaining an iterator explicitly using the
-`into_iter()` method. The `Iterator` object can then be iterated over
-thanks to the `next()` method, which returns an `Option<T>`:
-
-```{code-cell} rust
-:tags: [raises-exception]
-
-let v = vec![1, 2, 3];
-let mut i = v.into_iter(); // v is moved (see the warning below)
-while let Some(e) = i.next() {
-  print!("{e}, ");
-}
-```
-
-:::{warning} Conversion of a vector into an iterator
-When using a `loop` to iterate over a vector's elements, be aware that the
-`Vector` type does not implement the `Copy` trait. As a consequence, a
-call to `into_iter()` will move the elements of the vector into the newly
-created iterator.
-
-To loop onto the elements of a vector without moving them, we need to
-call `into_iter()` onto a slice (see [Slices](#chp-slices)) of the vector
-(`&v`):
-
-```{code-cell} rust
-let v = vec![1, 2, 3];
 for e in &v {
-  println!("{e}");
+  print!("{e}, ");
 }
-println!("v is still accessible: {v:?}");
 ```
+
+:::{important} Looping on a reference
+Taking the reference of `v` (i.e.: `&` character) is essential if we
+want to keep accessing `v` after the loop.
+This is because, by default, the `for` loop converts the object into an
+iterator using the `into_iter()` method (see [Iterators](#chp-iter)) and
+thus `moves` it. Taking the reference prevents the `moving` of the
+object.
 :::
 
-:::{exercise} Iterating over a vector's items (★★☆☆☆)
+:::{exercise} Iterating over a vector's items (★☆☆☆☆)
 :label: vec-iter
 :enumerated: true
 
@@ -195,3 +171,63 @@ println!("v is still accessible: {v:?}");
 :::
 
 [see solution](#vec-iter-solution)
+
+## Using non-copyable types
+
+### Indexing
+
+When *indexing* a vector of a *non-copyable* type (i.e.: a type that
+does not implement the `Copy` trait) using the `[]` operator, the values
+have to be moved out of the collection (i.e.: the *ownership* passes
+from the collection to the caller).
+Hopefully, the compiler forbids this usage of the `[]` operator.
+
+:::{exercise} Two ways of accessing a value by index (★☆☆☆☆)
+:label: indexing-vec
+:enumerated: true
+
+In the following example, the compiler complains about *moving a value
+out of index*:
+
+```{code-cell} rust
+:tags: [skip-execution]
+:class: disabled
+
+#[derive(Debug)]
+struct Point {
+  x: f32,
+  y: f32,
+}
+
+let mut v: Vec<Point> = Vec::new();
+v.push(Point { x: 1.0, y: 5.0 });
+let a = v[0];
+a
+```
+
+Try to compile this code and find out what solutions the compiler
+suggests.
+:::
+
+[see solution](#indexing-vec-solution)
+
+## Vector slices
+
+Slices from a `Vec` object or an
+[array](https://doc.rust-lang.org/std/primitive.array.html) have
+exactly the same type `&[T]`. This means we can write functions that
+accept an array slice, and we will be able to run it on either a vector
+or an array. In Rust, functions that need to access a vector or an
+array, accept instead a slice in order to be versatile.
+Example:
+
+```{code-cell} rust
+fn foo(x: &[i16]) {
+  println!("Slice received by foo: {:?}", x);
+}
+
+let a = [-10i16, 4, 8, -4, 12];
+let v = vec![-33i16, 5, -14, 10, 55];
+foo(&a[1..3]);
+foo(&v[..4]);
+```

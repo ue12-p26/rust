@@ -9,12 +9,13 @@ kernelspec:
   language: rust
 ---
 
-# Generic struct
+(chp-gen-struct)=
+# Generic structures
 
-*Structures* also can be generic. We use the generic parameter(s) inside
-at least one of the fields, and inside some of the methods.
+*Structures* also can be generic. The *parametric type*, usually called
+`T`, must be used with at least one *field*.
 
-## Defining a generic struct
+## Defining a generic structure
 
 Here is the definition of a `Point` structure for a cartesian point:
 
@@ -62,8 +63,9 @@ let _p = Point { x: "abc", y: "def" };
 
 ## Defining methods
 
-When defining methods for a generic struct, the *impl* statement must
-list the *generic parameters* with their eventual constraints.
+When defining methods for a generic struct, the `impl` statement must
+list the *generic parameters* with their eventual constraints (i.e.:
+trait bounds, see [Trait bounds](#chp-trait-bounds)).
 
 Here we define two methods `x()` and `y()` in order to retrieve the two
 coordinates:
@@ -83,7 +85,7 @@ impl<T> Point<T> {
 }
 ```
 
-And we use them to print the coordinates of point `p`:
+And we use them to print the coordinates of the point `p`:
 
 ```{code-cell} rust
 :class: seq-stop badges border
@@ -91,22 +93,7 @@ And we use them to print the coordinates of point `p`:
 println!("p=({},{})", p.x(), p.y());
 ```
 
-## Specialization
-
-It is possible to implement a method only for one specialization of
-a generic. In the following example, we specialize `Point<T>` for
-`f32`, and define a method that computes the distance from origin
-*only for this specialization*:
-
-```{code-cell} rust
-impl Point<f32> {
-  fn distance_from_origin(&self) -> f32 {
-    (self.x.powi(2) + self.y.powi(2)).sqrt()
-  }
-}
-```
-
-## Trait bound
+## Using trait bounds
 
 If we restrict `T` to floating point types (`f32` and `f64`) using the
 `num-traits` library, we can define functions that use floating point
@@ -143,6 +130,27 @@ Here is an example in which we compute the distance between two points
 
 let p2 = Point { x: 6.5, y: 11.0 };
 println!("Distance between p1 and p2: {}", p1.distance(&p2));
+```
+
+We may also have used the `Float` *trait bound* when defining the
+structure, this would have forbid any instance of the `Point` *generic
+structure* that do not use a *float* type. This example requires the
+external `num_traits` crate, which is not available in this notebook's
+kernel, so it is shown but not executed:
+
+```{code-cell} rust
+:tags: [skip-execution]
+:class: disabled
+
+use num_traits::Float;
+
+struct Point<T: Float> {
+  x: T,
+  y: T,
+}
+
+let p = Point { x: 1, y: 4 };
+(p.x, p.y)
 ```
 
 :::{exercise} Integer wrapper (★★☆☆☆)

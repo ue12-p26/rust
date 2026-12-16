@@ -9,12 +9,18 @@ kernelspec:
   language: rust
 ---
 
-# Using trait bounds
+(chp-trait-bounds)=
+# Trait bounds
 
-:::{warning} To review
-:class: readiness-toreview
+We have seen that the `impl` notation can be used to define *compile-time
+polymorphism* on traits. However this `impl` notation is only a
+*shortcut* for a more general notation that uses the *generics*. The
+function `print_surface()` we have defined using `impl` is indeed only a
+*generic*.
 
-:::
+## Compile-time polymorphism using trait bounds
+
+Let us redefine the `Surface` trait and the `Rectangle` structure:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -25,373 +31,234 @@ kernelspec:
 ```{code-cell} rust
 :class: seq-start badges border
 
-trait Media {
-  fn title(&self) -> &str;
-  fn duration(&self) -> std::time::Duration;
+trait Surface {
+  fn area(&self) -> f64;
 }
-```
 
-Traits can be used as types of function arguments, using the `impl`
-keyword. This keyword means that the concrete type will be decided
-at *compile time*. Since multiple concrete types can be used with
-this function as long as they implement the required trait, the
-compiler will *generate* a function for each concrete type used:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn info_media(f: &impl Media) {
-  println!("Movie \"{}\" lasts {} minutes.", f.title(),
-           f.duration().as_secs() / 60);
+struct Rectangle {
+  width: f64,
+  height: f64,
 }
-```
 
-:::{important} Generic version
-The following generic version of the previous function is strictly
-equivalent to the `impl` version:
-:::
-
-```{code-cell} rust
-:tags: [skip-execution]
-:class: disabled
-
-fn info_media<T: Media>(f: &T) {
-  println!("Movie \"{}\" lasts {} minutes.", f.title(),
-           f.duration().as_secs() / 60);
-}
-```
-
-:::{warning} Two arguments
-The `impl` keyword is not always usable to describe what we want.
-The generic version is more powerful. In the following example, the
-function would not compile, because the two *tuples* returned by the
-`if/else` expression could not have the same type. This is because
-the requirement of implementing the `Media` trait does not imply
-that both `f1` and `f2` have the same concrete type:
-:::
-
-```{code-cell} rust
-:tags: [skip-execution]
-:class: disabled
-
-fn compare_medias(f1: &impl Media, f2: &impl Media) {
-  let (longest, shortest) = if f1.duration() > f2.duration() {(f1, f2)}
-                            else {(f2, f1)};
-  println!("Movie \"{}\" lasts longer than movie \"{}\".",
-           longest.title(), shortest.title());
-}
-```
-
-Using the generic notation, we can express the fact that `f1` and
-`f2` must have the same concrete type that implements the `Media`
-trait:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn compare_medias<T: Media>(f1: &T, f2: &T) {
-  let (longest, shortest) = if f1.duration() > f2.duration() {(f1, f2)}
-                            else {(f2, f1)};
-  println!("Movie \"{}\" lasts longer than movie \"{}\".",
-           longest.title(), shortest.title());
-}
-```
-
-We need a `Movie` structure to test our trait:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-struct Movie<'a> {
-  title: &'a str,
-  duration: std::time::Duration,
-}
-```
-
-With the trait implementation:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-impl<'a> Media for Movie<'a> {
-
-  fn title(&self) -> &'a str {
-    self.title
-  }
-
-  fn duration(&self) -> std::time::Duration {
-    self.duration.clone()
+impl Surface for Rectangle {
+  fn area(&self) -> f64 {
+    self.width * self.height
   }
 }
 ```
 
-We define two movies:
+We may have implemented the `print_surface()` method using the
+*generic* notation instead as shown in the following example:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let movie1 = Movie {
-  title: "Despicable Me",
-  duration: std::time::Duration::from_mins(95),
-};
-let movie2 = Movie {
-  title: "Despicable Me 2",
-  duration: std::time::Duration::from_mins(98),
-};
+fn print_surface<T: Surface>(s: T) {
+  println!("Area is {}.", s.area());
+}
 ```
 
-The two functions are tested using the two movies:
+:::{important} Trait bound
+The `: Surface` notation inside the brackets (`<>`) is called a *trait
+bound* on the `T` parameter. It requires that the `T` parameter
+implements a particular *trait*. The *generic trait bound* notation is
+more powerful than the *impl* notation, as we are going to see later,
+as it allows to describes more cases.
+:::
+
+The function is used in the same way as previously, the compiler being
+responsible for generating the right version of the function:
 
 ```{code-cell} rust
-:class: seq-stop badges border
+:class: seq-cont badges border
 
-info_media(&movie2);
-compare_medias(&movie1, &movie2);
+let rect = Rectangle {width: 3.45, height: 10.8};
+print_surface(rect);
+```
+
+## Two bound parameters
+
+We have seen in [Two trait arguments](#chp-impl-two-traits), that the
+`impl` notation is limited when multiple trait arguments are involved.
+The `impl` code we have seen is equivalent to the following *generic*
+variant, in which to separate parameter `T` and `U` are used:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+fn total_surface<T: Surface, U: Surface>(s1: T, s2: U) -> f64 {
+  s1.area() + s2.area()
+}
+```
+
+However the *generic* notation allows us also to enforce the
+requirement that the two parameters must be of the *same type* and
+implement the `Surface` trait, by defining only the parameter `T`:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+fn total_surface_same_type<T: Surface>(s1: T, s2: T) -> f64 {
+  s1.area() + s2.area()
+}
+```
+
+Let us implement a second type in order to check the functions:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+struct Circle {
+  radius: f64,
+}
+
+impl Surface for Circle {
+  fn area(&self) -> f64 {
+    std::f64::consts::PI * self.radius * self.radius
+  }
+}
+```
+
+The first function works fine with two objects of different types:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+let rect = Rectangle {width: 1.24, height: 2.78};
+let circ = Circle {radius: 4.9};
+total_surface(circ, rect)
+```
+
+The second function requires two objects of the same type:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+let r1 = Rectangle {width: 1.24, height: 2.78};
+let r2 = Rectangle {width: 2.50, height: 4.02};
+total_surface_same_type(r1, r2)
 ```
 
 ## Multiple traits
 
-It is possible to have multiple trait bounds on the same argument,
-using the `+` sign to link them.
+As with the `impl`, it is possible to have multiple trait bounds on the
+same argument, using the `+` sign to link them.
 
-Let us first define another trait for playing a video:
-
-```{code-cell} rust
-:class: seq-start badges border
-
-trait Video {
-  fn play_on_screen(&self);
-}
-```
-
-We implement this new trait for the `Movie` structure:
+Let us define a `Perimeter` trait:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-impl<'a> Video for Movie<'a> {
-  fn play_on_screen(&self) {
-    println!("Playing video {}...", self.title);
+trait Perimeter {
+  fn perimeter(&self) -> f64;
+}
+```
+
+We then implement it for `Rectangle`:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+impl Perimeter for Rectangle {
+
+  fn perimeter(&self) -> f64 {
+    2.0 * (self.width +  self.height)
   }
 }
 ```
 
-We define now a function to play a video that takes an item that
-implements the two traits `Media` and `Video`:
+We can now write a generic function that define *two trait bounds* on
+the same parameter:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-fn play_video(x: &(impl Media + Video)) {
-  println!("Video: {}, length: {} min",
-           x.title(), x.duration().as_secs() / 60);
-  x.play_on_screen();
+fn print_info<T: Surface + Perimeter>(x: T) {
+  println!("Perimeter = {}, Surface = {}", x.perimeter(), x.area());
 }
 ```
 
-This function could also be defined directly as a *generic*:
+Here is a usage on a `Rectangle` object:
 
 ```{code-cell} rust
-:tags: [skip-execution]
-:class: disabled
+:class: seq-cont badges border
 
-fn play_video<T: Media + Video>(x: &T) {
-  println!("Video: {}, length: {} min",
-           x.title(), x.duration().as_secs() / 60);
-  x.play_on_screen();
-}
-```
-
-Here is the invocation of the function with a movie instance:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-play_video(&movie1);
+let rect = Rectangle {width: 1.24, height: 2.78};
+print_info(rect);
 ```
 
 ## Returning a trait
 
-Returning a trait is also possible. Here is the `impl` syntax with
-two traits bound:
+As we have done with the `impl` notation, we may write a function that
+returns a trait. Let us first define a new trait `Homothety` to scale
+a figure:
 
 ```{code-cell} rust
-:class: seq-start badges border
+:class: seq-cont badges border
 
-fn get_video() -> impl Media + Video {
-  Movie {
-    title: "Despicable Me 3",
-    duration: std::time::Duration::from_mins(90),
+trait Homothety {
+  fn scale(&mut self, factor: f64);
+}
+```
+
+Then we implement this trait for Rectangle:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+impl Homothety for Rectangle {
+  fn scale(&mut self, factor: f64) {
+    self.width *= factor;
+    self.height *= factor;
   }
 }
 ```
+
+And we define a function `double()` that takes an object and double its
+size. It then returns the modified object:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+fn double<T: Homothety + Surface + Perimeter>(mut s: T) -> T {
+  s.scale(2.0);
+  s
+}
+```
+
+Here is an example of usage with a `Rectangle` object:
 
 ```{code-cell} rust
 :class: seq-stop badges border
 
-{
-  let movie3 = get_video();
-  info_media(&movie3);
-}
+let rect = Rectangle { width: 1.24, height: 2.78 };
+let s = double(rect);
+print_info(s);
 ```
 
-:::{important} Generic version
-The following generic version would not compile:
+:::{exercise} Travel time (★★☆☆☆)
+:label: travel-time
+:enumerated: true
 
-```{code-cell} rust
-:tags: [skip-execution]
-:class: disabled
+We want to compute the travel time of various vehicles on different
+roads, using only one computing function.
 
-fn get_video<T: Media + Video>() -> T {
-  Movie {
-    title: "Despicable Me 3",
-    duration: std::time::Duration::from_mins(90),
-  }
-}
-```
-
-This is because with this declaration, the caller is allowed to ask
-for a generic function that returns any type that implements
-`Media + Video`, not just `Movie`. To solve this, we need to create
-another trait that is used to build an object.
+1. Implement a trait `Vehicle` that declares a method `average_speed()`.
+   It will return the average speed of a vehicle.
+2. Implement a struct `Bike` that has as field for its speed.
+3. Implement a struct `Car` that has as field for its speed.
+4. Implement a trait `Road` that declares two methods:
+   - `length()` that returns the length of the road.
+   - `speed_limit()` that returns the maximum speed allowed.
+5. Implement a struct `Street` that has a field for its length and
+   another for its speed limit.
+6. Implement a function `compute_travel_time()` that takes a vehicle and
+   a road as arguments. Make it computes and returns the time of
+   travel, taking into account the speed limit.
+7. Define two instances of `Street`.
+8. Define an instance of `Bike`.
+9. Define an instance of `Car`.
+10. Use the function `compute_travel_time()` on the two couples.
 :::
 
-For instance, we define a trait to build an object from a title and
-a duration:
-
-```{code-cell} rust
-:class: seq-start badges border
-
-trait FromTitle<'a> {
-  fn from_title(title: &'a str, duration: std::time::Duration) -> Self;
-}
-```
-
-Then we implement it for `Movie`:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-impl<'a> FromTitle<'a> for Movie<'a> {
-  fn from_title(title: &'a str, duration: std::time::Duration) -> Self {
-    Movie { title, duration }
-  }
-}
-```
-
-We now add the `FromTitle` as a bound and use its constructor
-method:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn get_video_bis<'a, T: Media + Video + FromTitle<'a>>() -> T {
-  T::from_title("Despicable Me 3", std::time::Duration::from_mins(90))
-}
-```
-
-To use it we need now to specify the wanted type (here `Movie`):
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let movie3: Movie = get_video_bis();
-info_media(&movie3);
-```
-
-## Where clause
-
-The `where` clause allows for clearer declarations. For instance, in
-the following function we want to merge two different video files,
-with possibly different types. We express the trait bounds inside the
-`where` clause, making the function header clearer:
-
-```{code-cell} rust
-:class: seq-start badges border
-
-fn merge_videos<'a, T, U>(t: &T, u: &U) -> T
-  where
-  T: Media + Video + FromTitle<'a>,
-  U: Media + Video,
-{
-  println!("Merging \"{}\" with \"{}\".", t.title(), u.title());
-  // Merging T with U...
-  T::from_title("Merged movies", t.duration() + u.duration())
-}
-```
-
-Here is the execution:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let merged = merge_videos(&movie1, &movie2);
-info_media(&merged);
-```
-
-(chp-bound-gen-method)=
-## Bounding a generic method
-
-*Trait bounds* can also be used to specialize partially a generic
-type, and implement methods only for this specialization.
-
-For instance given the following generic structure:
-
-```{code-cell} rust
-:tags: [remove-cell]
-
-:clear
-```
-
-```{code-cell} rust
-:class: seq-start badges border
-
-struct Bag<T> {
-  items: Vec<T>,
-}
-```
-
-We may define the following method that will exist only for
-primitive integers. This example requires the external `num_traits`
-crate, which is not available in this notebook's kernel, so it is
-shown but not executed:
-
-```{code-cell} rust
-:tags: [skip-execution]
-:class: disabled
-
-use num_traits::PrimInt;
-
-impl<T: PrimInt> Bag<T> {
-  fn sum(&self) -> T {
-    let mut s: T = T::zero();
-    for n in &self.items {
-      s = s + *n;
-    }
-    s
-  }
-}
-```
-
-If we define the following bag of integers:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-let bag = Bag { items: vec![1, 20, -4, 5] };
-```
-
-We would then be able to call the `sum()` method:
-
-```{code-cell} rust
-:tags: [skip-execution]
-:class: disabled
-
-bag.sum()
-```
-
-:::{danger} TODO
-:class: readiness-todo
-
-Add exercise.
-:::
+[see solution](#travel-time-solution)

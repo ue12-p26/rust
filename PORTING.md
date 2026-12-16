@@ -64,13 +64,14 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   a0d96ed
-subject:  Resolve "Corrections after class 29-10-2026"
-date:     2026-10-31
+commit:   ff540f0
+subject:  Resolve "Correction after class 03-11-2026"
+date:     2026-11-27
 ```
 
-Previously caught up to 9fbecdf860f3f52f6c7e86011a12ef3f29df7712
-(2026-10-27).
+Previously caught up to e3e5ce9c (2026-11-04). This is the first of a
+batch of 19 queued upstream commits being ported one at a time; see
+item 74 below for this one.
 
 This is the last commit on `origin/main` at the time of this porting
 pass (`myst` and `origin/main` point to the same commit), so the MyST
@@ -3491,3 +3492,352 @@ Elsewhere:
   enum type explicitly (`State`) in its wording — the solution
   (`sol_enum.md`) already used that name, so this is a wording-only
   alignment, no code change.
+
+### 73. New "Hands-on sessions" Appendices chapter (`expect.md` + 42 exercise pages), new "Acknowledgments" chapter, `missing_rust_tools.md` moved into Preliminaries and renamed, from `e3e5ce9`
+
+This commit also bumps the `common` submodule
+(`b111dda`→`f36cf1b`, single commit `f36cf1b` "Resolve \"Import
+hands-on exercises\"", adding ~100 new alias macros for games/
+algorithms/sequences plus all the hands-on `.tex`/data/image/animated-
+gif assets under `texts/`). `main.tex` grows a new unnumbered-looking
+but actually-numbered `\chapter{Acknowledgments}` right after
+`\part{Preliminaries}`, and a new `\chapter{Hands-on sessions}` inside
+`\part{Appendices}` (before Solutions) subfiling `expect` followed by
+45 `handson_*` files — **44 of which** are wired into `main.tex`; the
+45th, `handson_defender.tex`, exists in the `common` submodule's
+`texts/` folder but is **never `\subfile`'d from `main.tex`**, so (same
+precedent as the omitted "Defining Macros" chapter, see Status section
+above) no `handson_defender.md` was created. `CourseVersion` bumps
+1.4.1 → 1.5.0; no MyST-visible effect (version isn't displayed
+anywhere in the site).
+
+**New `ack.md`** — a new one-paragraph "Acknowledgments" chapter
+(`ack.tex` has no `\section`, just a short paragraph of thanks, unlike
+every other chapter so far). Rather than force the usual
+stub-chapter-page + child-section-page split (which exists only to give
+mystmd's numbering engine a dedicated file per chapter — see the
+`poc-numbering` experiment notes), `ack.md` itself plays both roles: it
+is listed directly as a part-level entry in `myst-toc.yml` (no
+`children:` key) and carries the chapter's title and its one paragraph
+of body text. Thanks go to Sébastien Boisgérault (hands-on ideas) and
+Thierry Parmentelat (proof reading).
+
+**New `chap_handson.md`** (plain, unprefixed "Hands-on sessions"
+chapter stub, same `:::{toc}\n:context: children\n:::` pattern every
+other stub chapter now uses) + **`expect.md`** ("Expectations", the
+hands-on sessions' shared rulebook: project management, code design,
+tests, git usage, prohibitions, code writing, command line arguments,
+logging). Two of its cross-references needed anchors that didn't
+exist yet: `[Naming conventions](#chp-naming-conventions)` (new anchor
+added to `syntax.md`'s "## Naming conventions" subsection — distinct
+from the unrelated, pre-existing `(chp-naming)=` anchor on
+`naming_conventions.md`, the former `howto_naming.md`) and
+`[Documenting items](#chp-doc-comments)` (new anchor added to
+`doc.md`'s chapter heading). Also added a matching `(chp-log-msg)=`
+anchor to `logs.md` even though nothing references it yet — upstream
+added the `\label{chp:LogMsg}` LaTeX label in this same commit (along
+with the other two), so it's forward-declared defensively, consistent
+with always mirroring a newly-added upstream label.
+
+**42 new `handson_*.md` pages** (see `myst-toc.yml` for the exact
+order, matching `main.tex`'s `\subfile` sequence exactly). None of
+them contain any Rust code to execute — they're pure exercise
+statements — so no kernel verification was needed; the only build risk
+was broken image/link/cross-references, checked via a real `myst
+build`. Mechanical conventions established for this batch:
+- `\TODO{...}` → `:::{danger} TODO\n:class: readiness-todo` (existing
+  convention).
+- `\IncImg[width=.3\textwidth]{x.png}` + caption + label →
+  `:::{figure} media/x.png\n:name: fig-x\n:alt: ...\n:width: 30%`
+  (existing convention, percentage = the `\textwidth` fraction).
+- `\animategraphics[...]{12}{x-anim/frame-}{000}{NNN}` (a PDF-only
+  frame-by-frame animation hack) → a plain `:::{image} media/x.anim.gif`
+  embed, `:width:` = the LaTeX fraction as a percentage. Far simpler in
+  MyST: browsers play animated GIFs natively, so the original
+  `.anim.gif` source asset is used directly and the generated
+  `frame-*.png` sequence (a LaTeX/PDF-only build artifact) is irrelevant
+  here.
+- `\attachfile[author=...,description=...]{file}` (PDF click-to-extract
+  attachment) → a plain markdown download link,
+  `[file](media/file)`. `course_attachments.md` (see below) was
+  reworded accordingly, since MyST has no equivalent of the PDF
+  paperclip icon.
+- `\paragraph{...}` (used once, in `handson_maze.md`, one level below
+  `\subsubsection`) → `####` (first use of this heading depth in the
+  port; MyST/CommonMark support it natively).
+
+Two genuine upstream bugs were found and fixed while porting (not
+invented fixes — both are clearly unintentional and the correct intent
+is unambiguous):
+- **`handson_langtons_ant.tex`**: all 5 `\attachfile` calls for the
+  "Reference outputs" (steps 0/5/10/20/100) point to the exact same
+  filename, `langtons_ant_step_0.txt`, even though 5 distinctly-named
+  files exist (`langtons_ant_step_{0,5,10,20,100}.txt`, confirmed
+  present in the submodule bump's asset list) — an obvious copy-paste
+  slip. Ported with each step linking to its own correctly-named file.
+- **`handson_space_invaders.tex`**: the `\SpaceInvaders` macro's own
+  `\href` URL (defined in `common/alias.sty`, this same commit) is
+  `https://en.wikipedia.org/wiki/Space_Invaders>` — a stray trailing
+  `>` baked into the URL itself. Ported with the `>` dropped.
+
+**Not ported, deliberately**: 5 image assets added to the submodule's
+`texts/` folder (`game_of_life_glider_later.png`,
+`game_of_life_glider_start.png`,
+`game_of_life_gosper_glider_gun_later.png`,
+`game_of_life_gosper_glider_gun_start.png`, `hanoi_start.png`) are never
+referenced by any `\IncImg`/`\attachfile`/other command in any `.tex`
+file (confirmed via repo-wide `grep`) — not copied into `notebooks/media/`
+since nothing links to them.
+
+**Elsewhere** (small text-only changes, all cosmetic macro renames
+with zero rendered-text impact except where noted):
+- `gen_struct.tex`/`sol_gen.tex`: `\NumTraits` → `\CrateNumTraits`
+  (rename only, same rendered text "num_traits" link) — no MyST action.
+- `project.tex`: `\cratesio` → `\CratesIo` (rename only) — no MyST
+  action.
+- `common/texts/threading.tex`: **not** cosmetic — "*Concurrent
+  programming*."/"*parallel programming*." (plain emphasis) became
+  `\ConcurrentComputing`/`\ParallelComputing` (new linked macros reading
+  "Concurrent computing"/"Parallel computing", capitalized and
+  reworded). Ported as two Wikipedia links in `threading.md`'s bullet
+  list (the two other, unlinked, lower-case "concurrent programming"/
+  "parallel programming" mentions a few lines below in the same file
+  were **not** touched by this upstream commit and were left as-is).
+- `common/texts/missing_rust_tools.tex` → renamed
+  `missing_cmd_line_tools.tex` (`\label{chp:MissingRustTools}` →
+  `\label{chp:MissingTools}`, title "Missing Rust tools" → "Missing
+  command line tools"), and **moved** in `main.tex` from the
+  Development-environment/Cargo chapter into the Preliminaries/Course-
+  presentation chapter (right after `course_bash_ex`, before
+  `course_rust_ex`). Ported as `git mv missing_rust_tools.md
+  missing_cmd_line_tools.md`, title/anchor updated
+  (`chp-missing-rust-tools` → `chp-missing-tools`, matching the LaTeX
+  label rename per our usual convention), moved in `myst-toc.yml`
+  accordingly. Its two inbound cross-references from
+  `common/texts/course_bash_ex.tex` (`\autoref{chp:MissingRustTools}` →
+  `\autoref{chp:MissingTools}`) were updated in `course_bash_ex.md` to
+  match (both link text and target).
+- **New `course_attachments.md`** ("Attachments", new file, added to
+  the Preliminaries/Course-presentation chapter right after
+  `course_rust_ex.md`): explains that some exercises/hands-on sessions
+  have downloadable attachments. Reworded from the LaTeX original
+  (which describes clicking a PDF paperclip icon — `attachfile2`'s
+  `\noattachfile`) to describe the MyST equivalent instead: a plain
+  download link named after the file.
+- `resources.tex`: `\rustlings` → `\CrateRustlings` (rename only) —
+  **but** the same edit also corrupts the following sentence, replacing
+  "continue later. There are almost 100 exercises to solve." with a
+  stray `:cn` fragment (apparent leaked editor command, mid-sentence,
+  clearly unintentional — the sentence now reads "...so we can pause
+  and\n:cn" with no closing punctuation). Our `resources.md` already
+  carries the correct, pre-corruption sentence from an earlier porting
+  wave; left untouched rather than porting the corruption.
+
+### 74. Major restructuring of Ownership/Borrowing/Methods/Polymorphism/Strings chapters (~20 new/renamed files, `main.tex` chapter order reshuffled across Basics/Fundamentals/Proficiency/Mastery), from `ff540f0`
+
+This commit also bumps the `common` submodule (`f36cf1b`→`fdbfad7`:
+`63a54a4`, `2bca391`, `a63a129`, `2115436`, `e591bb2`, `1ffd76f`,
+`f8a408b`, `c759445`, `43fe901`, `fdbfad7` — new link macros, see
+below).
+
+**New link macros** (plain `\href{url}{text}` aliases, used throughout
+this commit's new/changed files): `\tuple`/`\Tuples` (new — these
+actually change rendering, from italic emphasis to a hyperlink to
+`std::primitive::tuple`), `\arrayType` (renamed from `\Array`, same
+"array" link), `\AttrDerive` (derive attribute docs — the macro's own
+definition is missing its `{text}` argument, `\href{url}\xspace`, a
+LaTeX-side bug we don't need to reproduce), `\Lifetime`/`\Lifetimes`,
+`\constructor` (Wikipedia "Constructor (object-oriented programming)"),
+`\LOneNorm` ("ℓ¹ norm", Wikipedia Norm#Taxicab), `\TaxicabGeom`
+("Taxicab geometry (or Manhattan geometry)"), `\BubbleSort` (Wikipedia
+Bubble sort), `\pointer`/`\memaddr` (Wikipedia Pointer/Memory address —
+first real use; previously `ref.tex` just wrote plain `\emph{pointer}`/
+"address" with no link), `\KwdStruct`/`\KwdEnum` (Rust keyword docs,
+text "struct"/"enum"), `\encapsulation` (Wikipedia Encapsulation),
+`\Iterator` (`std::iter::Iterator` docs). `\var{}` and `\cod{}` remain
+identical macros, so any `\var`→`\cod` rename in the diff is a pure
+no-op.
+
+**Chapter restructuring.** `main.tex`'s chapter list is reshuffled
+extensively. Summary of the moves (see `myst-toc.yml` for the exact
+final shape):
+- **Memory — Ownership** (`chap_memory_ii_ownership.md`, Fundamentals)
+  is trimmed to just `ownership.md` (short intro paragraph) +
+  new `passing.md`/`copying.md`/`moving.md`/`cloning.md`/`returning.md`
+  (split out of the old `ownership.tex`, which no longer exists).
+- **Memory — Borrowing** (new `chap_memory_iii_borrowing.md`,
+  Fundamentals) holds `borrowing.md` (new, split out of the old
+  `ref.tex`'s "Defining/Passing/Dereferencing/Mutable reference/
+  Borrowing blocks moving" content) + `ref.md` (trimmed to just "The
+  `ref` keyword") + `slices.md` (trimmed, loses "String slices").
+- **Functions — Getters and setters** (new
+  `chap_functions_iii_getters_setters.md`, Fundamentals) holds new
+  `encapsulation.md`/`getter_methods.md` + `setter_methods.md`/
+  `builder_setters.md` (moved out of the Methods chapter).
+  `chap_functions_ii_methods.md` keeps `methods.md`/`static_methods.md`/
+  `instance_methods.md`/`enum_methods.md` (static/instance methods
+  swapped order).
+- **Polymorphism — Traits** (new `chap_polymorphism_ii_traits.md`,
+  Fundamentals, inserted right after the existing Generics chapter)
+  holds `traits.md` + new `trait_comptime_poly.md` (split from
+  `trait_poly.md`, heavily reworded/expanded) + `trait_bounds.md`
+  (rewritten, see below). `traits.md` itself moves here from its old
+  home in Proficiency.
+- **Polymorphism — Generic structures & functions** (new
+  `chap_polymorphism_iii_generic_struct_fct.md`, Fundamentals) holds
+  `gen_struct.md`/`gen_fct.md`, pulled out of the old Generics chapter.
+  `chap_polymorphism_i_generics.md` keeps `compile_time_poly.md`
+  (renamed from `poly.tex`, split — see below) + `generics.md` +
+  `gen_enum.md`.
+- **Types — Option\<T\> & Vec\<T\>** (`chap_types_vi_option_vec.md`,
+  renamed from "Vec & String") merges `option.md` (moved in from the
+  now-deleted "Error handling (i) - Option" chapter) with `vec.md`;
+  `string.md` moves out.
+- **Types — Strings (continued)** (new `chap_types_vii_strings_cont.md`,
+  Fundamentals, last chapter of the part) holds new `str_slices.md`
+  (split from `slices.tex`'s old "String slices" subsection) +
+  `string.md` + `str_bytes.md`/`str_raw.md`/`utf8.md` (moved out of
+  the Basics "Types — Strings" chapter, which now holds just
+  `str_literals.md` + new `str_type.md`).
+- **Design (i)** (new `chap_design_i.md`, first chapter of
+  Proficiency) holds `builder_pattern.md` (moved up from Mastery) + new
+  `iter.md`. Mastery's `chap_design.md` is renamed `chap_design_ii.md`
+  ("Design (ii)") and keeps only `visitor_pattern.md`.
+- **Polymorphism — Traits** (Proficiency, `chap_polymorphism_iv_traits.md`,
+  was `..._ii_traits.md`) drops `traits.md` (moved to Fundamentals,
+  above), renames `poly.md`→`runtime_poly.md` and
+  `trait_poly.md`→`trait_runtime_poly.md`, and gains three new draft
+  stubs: `trait_downcast.md`, `where_clause.md`, `bound_method.md`
+  (the last two **removed** from `trait_bounds.md`'s old "Where
+  clause"/"Bounding a generic method" subsections — their content
+  becomes fully-commented-out LaTeX, i.e. effectively deleted upstream;
+  `bound_method.md` keeps the `(chp-bound-gen-method)=` anchor that
+  `gen_struct.md` already links to).
+- **Polymorphism — Traits** (Expertise,
+  `chap_polymorphism_vii_traits.md`, was `..._v_traits.md`) drops
+  `trait_bounds.md` (moved to Fundamentals).
+- **Project — Modules** (`chap_project_ii_modules.md`, Mastery) gains
+  new `module.md` (draft stub) as its first child; added the
+  `(chp-modules)=` anchor the LaTeX `\label{chp:Modules}` now carries,
+  even though nothing references it yet.
+
+**Renumbering.** Because new chapters were inserted mid-sequence, every
+`Polymorphism`/`Types`/`Memory`/`Error handling`/`Functions`/`Design`
+chapter stub *after* an insertion point was renumbered (filename +
+`title:` roman numeral) to keep the numbering monotonic and collision-
+free:
+- `Polymorphism`: `ii_traits`→`iv_traits`, `iii_enum`→`v_enum`,
+  `iv_generic_traits`→`vi_generic_traits`, `v_traits`→`vii_traits` (new
+  `ii_traits`/`iii_generic_struct_fct` inserted).
+- `Types`: `vi_vec_string`→`vi_option_vec` (same numeral, renamed/
+  retitled), `vii_sequences`→`viii_sequences`, `viii_hashes`→
+  `ix_hashes`, `ix_trees`→`x_trees` (new `vii_strings_cont` inserted).
+- `Error handling`: **`i_option` deleted** (its one child, `option.md`,
+  merged into the Types chapter above), so `ii_panic_result`→
+  `i_panic_result`, `iii_propagation`→`ii_propagation`,
+  `iv_error_trait`→`iii_error_trait`, `v`→`iv`.
+- `Memory`: `iii_lifetimes`→`iv_lifetimes`, `iv_collections`→
+  `v_collections`, `v_pointers`→`vi_pointers`, `vi_ref_counters`→
+  `vii_ref_counters`, `vii_cow`→`viii_cow` (new `iii_borrowing`
+  inserted; `ii_ownership` keeps its numeral, title shortened from
+  "Ownership & references" to "Ownership" since references moved to
+  the new Borrowing chapter).
+- `Functions`: `iii`→`iv` (new `iii_getters_setters` inserted).
+- `Design`: was unnumbered ("Design"); split into `i`/`ii` now that
+  there are two Design chapters.
+
+**`trait_bounds.md` rewritten from scratch**: the old `Media`/`Video`/
+`Movie` running example is replaced by `Surface`/`Rectangle`/`Circle`/
+`Perimeter`/`Homothety` (matching `trait_comptime_poly.md`'s own
+example, now using the *generic* `<T: Surface>` notation instead of
+`impl`). New subsections "Compile-time polymorphism using trait
+bounds", "Two bound parameters", "Multiple traits", "Returning a
+trait", plus a new exercise "Travel time" (`travel-time`/
+`travel-time-solution`, `Vehicle`/`Road`/`Bike`/`Car`/`Street`,
+computing travel time under a speed limit). The old "Where clause" and
+"Bounding a generic method" subsections are dropped entirely (see
+above).
+
+**Bugs found and fixed while porting** (clearly unintentional, fix is
+unambiguous):
+- `vec.tex`'s new "Two ways of accessing a value by index" exercise
+  (label `sol:IndexingVec`, moved here from the old `ref.tex`/
+  `ownership.tex`) uses invalid Rust: `v.push(Point {1, 5});` for a
+  `Point { x: f32, y: f32 }` struct (positional braces, no field
+  names). Ported as `Point { x: 1.0, y: 5.0 }`. The code cell is tagged
+  `skip-execution`/`disabled` so the compiler never actually catches
+  this upstream.
+- `str_slices.tex`'s new intro paragraph has an orphaned leftover
+  clause from what looks like a merge artifact: "...when declaring
+  hard-coded static strings (e.g.: `let s = "abc";`). represents an
+  *unsized* UTF-8 string... The\nThe `str` type:" (duplicated "The",
+  dangling "represents" with no subject). Ported by dropping the
+  orphaned clause — its content (unsized, UTF-8 validation) is already
+  covered by the itemized list right below. Same file's "Like other
+  slices" bullet list has a similar artifact, `` `&str` is a *fat
+  pointer*.that stores a pointer`` (duplicate of the next bullet);
+  ported as just "`&str` is a *fat pointer*."
+- `ref.tex`'s "Moving or borrowing in `let Some` pattern" box had an
+  inverted condition ("If we do want the object to be moved, we use
+  `let Some(ref x)`" — backwards, since `ref` is precisely how you
+  *avoid* moving). This commit fixes it upstream to "do *not* want";
+  ported as fixed (not an invented fix — upstream already corrected
+  it).
+
+**Label reuse resolved**: `tab:IterMethods`/`tab-iter-methods` moves
+from `ranges.md` to the new `iter.md` (removed from the former,
+identical table added to the latter — `ranges.md`'s own
+`` {numref}`tab-iter-methods` `` reference still resolves once
+`iter.md` exists). `sol:IndexingVec`/`indexing-vec` moves from
+`ref.md`'s old "Two ways of accessing a value by index" exercise
+(removed when `ref.md` was trimmed) to `vec.md`'s new identically-
+named exercise — the two were never live at the same time, so no
+duplicate-anchor conflict arose during the edit.
+
+**Pre-existing mismatch, left as-is**: `sol_mem.md`'s "Two ways of
+accessing a value by index" solution body still describes the old
+`Vec<String>` scenario, not the new `Point`-based exercise now in
+`vec.md` (`sol_mem.tex` wasn't touched by this commit). Matches
+upstream's actual current state; not "fixed forward".
+
+**`sol_gen.md`** gains a new "Bubble sort" solution
+(`gen-fct-sort`/`gen-fct-sort-solution`, matching `gen_fct.md`'s new
+exercise moved in from `generics.md`) and loses the old "Generic
+function for getting env vars" solution (moved to new **`sol_env.md`**,
+which also holds the exercise newly added to `env_vars_access.md`).
+`sol_trait.md` gains a new "Travel time" solution, prepended before the
+pre-existing "Shapes drawing" one. `sol_mem.md` gains a new, untitled/
+unlabeled preamble (the old `ownership.tex`'s "Modifying a value with a
+function" shadowing example, moved here verbatim with no heading and
+no `:::{solution}` box, matching upstream's own untitled/unlabeled
+`\subsection{}`) before "Two ways of accessing a value by index".
+
+**Deliberate deviation**: `sol_env.tex` is new, with real content, but
+`main.tex` never `\subfile{sol_env}`s it — yet `env_vars_access.tex`'s
+new exercise links to its solution label. Wired `sol_env.md` into
+`myst-toc.yml`'s Solutions chapter anyway (upstream's own oversight,
+restoring the clearly-intended behavior) rather than reproduce a
+dangling reference.
+
+**`string.md`** gains an `\INPROGRESS` marker and three exercises moved
+in from the old `slices.tex`'s "String slices" subsection (not newly
+invented — `sol_str.md` already carried their solutions
+`str-split-solution`/`str-iter-solution`/`str-search-solution` from an
+earlier porting wave, confirming the move rather than a fresh add).
+
+**Figure with no caption**: `result.md` gains a new "Failure is not an
+option" subsection with `media/failure_is_not_an_option.svg` (new
+asset, copied from `upstream-tex/gen_img/`), matching upstream's
+label-only figure (no `\caption{}`).
+
+**`ack.md`** rewritten from a one-paragraph thanks note into a
+`:::{list-table} Thanks` with three rows (hands-on ideas → Sébastien
+Boisgérault, proof reading → Thierry Parmentelat, alpha testing → 7
+named contributors), matching the new `\begin{tblr}` in `ack.tex`.
+
+**`regular_struct.md`** renames its running example from
+`Book{title,author,year}` to `Rect{x,y,width,height}`; `sol_struct.md`
+drops 5 old exercise solutions (Rectangle area/square, Postal mail,
+Book, Square area) and gains 2 new ones (Point distance, Terminal),
+matching the new exercises added to `instance_methods.md` and
+`builder_setters.md` respectively.

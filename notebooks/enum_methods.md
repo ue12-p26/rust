@@ -11,7 +11,7 @@ kernelspec:
 
 # Enum methods
 
-*Methods* can be attached to an `enum` type. Thus, instead of defining
+*Methods* can be attached to `enum` types too. Thus, instead of defining
 an independent function that takes an `enum` as argument (i.e.:
 `my_function(my_enum_value)`), we can define a method attached to the
 `enum` type. We will call this method directly onto the object:

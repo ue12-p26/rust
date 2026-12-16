@@ -11,6 +11,119 @@ kernelspec:
 
 # Trait exercises
 
+## Travel time
+
+:::{solution} travel-time
+:label: travel-time-solution
+:::
+
+We define the two traits, using `f32` for the return values:
+
+```{code-cell} rust
+:tags: [remove-cell]
+
+:clear
+```
+
+```{code-cell} rust
+:class: seq-start badges border
+
+trait Vehicle {
+  fn average_speed(&self) -> f32;
+}
+
+trait Road {
+  fn length(&self) -> f32;
+  fn speed_limit(&self) -> f32;
+}
+```
+
+We implement the `Street` structure:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+struct Street {
+  length: f32,
+  limit: f32,
+}
+
+impl Road for Street {
+  fn length(&self) -> f32 {
+    self.length
+  }
+  fn speed_limit(&self) -> f32 {
+    self.limit
+  }
+}
+```
+
+Then the `Bike` structure:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+struct Bike {
+  speed: f32,
+}
+
+impl Vehicle for Bike {
+  fn average_speed(&self) -> f32 {
+    self.speed
+  }
+}
+```
+
+And the `Car`:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+struct Car {
+  max_speed: f32,
+}
+
+impl Vehicle for Car {
+  fn average_speed(&self) -> f32 {
+    self.max_speed
+  }
+}
+```
+
+The travel time computing function takes a `Vehicle` and a `Road`
+objects, and uses only the provided functions from the traits to do its
+computation:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+fn compute_travel_time(v: impl Vehicle, r: impl Road) -> f32 {
+  let limit = r.speed_limit();
+  let speed = v.average_speed() ;
+  r.length() / if speed > limit { limit } else { speed }
+}
+```
+
+Here is a first example with a `Bike` object and a `Street` object:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+let bike = Bike { speed: 20.0 };
+let street = Street { length: 0.8, limit: 30.0 };
+compute_travel_time(bike, street)
+```
+
+And a second example with a `Car` object and a `Street` object:
+
+```{code-cell} rust
+:class: seq-stop badges border
+
+let car = Car { max_speed: 150.0 };
+let street = Street { length: 1.4, limit: 50.0 };
+compute_travel_time(car, street)
+```
+
 ## Shapes drawing
 
 :::{solution} shapes-drawing

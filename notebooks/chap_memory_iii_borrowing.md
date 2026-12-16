@@ -1,5 +1,5 @@
 ---
-title: Memory (iii) - Lifetimes
+title: Memory (iii) - Borrowing
 ---
 
 :::{toc}

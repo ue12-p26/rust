@@ -13,9 +13,11 @@ kernelspec:
 
 [The Tuple Type](https://doc.rust-lang.org/stable/book/ch03-02-data-types.html#the-tuple-type)
 is a fixed size type (i.e.: we cannot remove or add values from/to a
-*tuple*) that groups together values of miscellaneous types.
+[tuple](https://doc.rust-lang.org/std/primitive.tuple.html)) that groups
+together values of miscellaneous types.
 
-*Tuples* are declared using parenthesis, and commas to separate values:
+[Tuples](https://doc.rust-lang.org/std/primitive.tuple.html) are declared
+using parenthesis, and commas to separate values:
 
 ```{code-cell} rust
 let t = (5, 'h', 11.7);

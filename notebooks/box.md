@@ -34,6 +34,21 @@ A `Box`:
   both speed and memory performance, when an object is heavy: instead
   of storing the object on the stack, we store it on the heap.
 
+:::{list-table} Box functions & methods
+:name: tab-box-fcts
+:header-rows: 1
+:align: center
+
+* - Function/Method
+  - Description
+* - `as_mut()`
+  -
+* - `as_ref()`
+  -
+* - `new()`
+  - Creates a new `Box` from an owned object.
+:::
+
 ## Putting an object in a Box
 
 Let us create a structure with many fields:

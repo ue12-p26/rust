@@ -9,15 +9,15 @@ kernelspec:
   language: rust
 ---
 
-# Setter methods (instance methods)
+# Setter methods
 
 Once an object has been built, we may modify its data through *setter
 methods*. Those methods take a *mutable reference* to the `self`
 instance, and thus can modify the values of the fields. We usually name
 the *setter methods* using the `set_` prefix.
 
-As an example, let us write a `struct` representing the weight of a
-car, with its empty weight and the current volume of petrol:
+As an example, let us write a `struct` representing a car, with its empty
+weight and the current volume of petrol:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -50,20 +50,7 @@ impl Car {
 }
 ```
 
-We implement a *builder setter* for the volume of petrol:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-impl Car {
-  fn with_petrol(mut self, vol: f32) -> Self {
-    self.petrol_vol = vol;
-    self
-  }
-}
-```
-
-And also a *setter method*:
+To set the volume of petrol, we define a *setter method*:
 
 ```{code-cell} rust
 :class: seq-cont badges border
@@ -75,17 +62,15 @@ impl Car {
 }
 ```
 
-We create an instance of `Car`:
+Let us create an instance of `Car`:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let mut car = Car::new(800.0).with_petrol(60.0);
-(car.weight, car.petrol_vol)
+let mut car = Car::new(800.0);
 ```
 
-And we modify the petrol volume in this instance using the *setter
-method*:
+To modify the petrol volume in this instance we use the *setter method*:
 
 ```{code-cell} rust
 :class: seq-stop badges border
@@ -93,38 +78,3 @@ method*:
 car.set_petrol(40.0);
 (car.weight, car.petrol_vol)
 ```
-
-:::{exercise} Book (★☆☆☆☆)
-:label: book-ex
-:enumerated: true
-
-1. Define a `struct` type named `Book` with fields `title`, `author`
-   and `year`. Use `&'static str` type for strings.
-2. Implement the `new()` constructor that takes three arguments to set
-   the three fields.
-3. Implement the three getter methods `title()`, `author()` and
-   `year()`.
-4. Create an instance of `Book` using the `new()` constructor and
-   display the values of the fields using the getter methods.
-:::
-
-[see solution](#book-ex-solution)
-
-:::{exercise} Square area (★★☆☆☆)
-:label: square-area
-:enumerated: true
-
-1. Define a `Square` structure that stores both the `side` length and
-   the `area` of a square.
-2. Implement the `new()` constructor that must:
-   - Accept both fields `side` and `area`.
-   - Compute a field from the other, if this field's value is negative.
-3. Implement the two access methods for the two fields.
-4. Create an instance of a `Square` named `square` with an area of
-   `1.0001` and a negative value for the side length.
-5. Print the value of the area field of `square`.
-6. Print value of the area computed from the side field of `square`.
-7. Compare.
-:::
-
-[see solution](#square-area-solution)

@@ -1,5 +1,5 @@
 ---
-title: Types (viii) - Hashes
+title: Polymorphism (iv) - Traits
 ---
 
 :::{toc}

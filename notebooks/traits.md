@@ -12,16 +12,11 @@ kernelspec:
 (chp-traits)=
 # Traits
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 A *trait* represents a *functionality*. It defines a list of one or
 more methods that a type must implement in order to provide this
 functionality.
 
-In Rust, almost any data type can implement a trait:
+In Rust, any data type can implement a trait:
 
 - *Structs*.
 - *Enums*.
@@ -79,7 +74,7 @@ section.
 
 ## Defining a trait
 
-As an example we want to create a trait `Surface` that defines a
+As an example, we want to create a trait `Surface` that defines a
 method for computing the area. We will use this trait for a structure
 `Rectangle`.
 

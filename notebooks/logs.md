@@ -9,6 +9,7 @@ kernelspec:
   language: rust
 ---
 
+(chp-log-msg)=
 # Log messages
 
 :::{danger} Draft

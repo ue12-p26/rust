@@ -12,6 +12,11 @@ kernelspec:
 (chp-string)=
 # String
 
+:::{danger} In progress
+:class: readiness-inprogress
+
+:::
+
 The [String](https://doc.rust-lang.org/std/string/struct.String.html) type
 is a wrapper around `Vec<u8>` that handles UTF-8 strings allocated inside
 the heap memory.
@@ -235,3 +240,42 @@ format!("{t:?}")
 :::
 
 [see solution](#str-struct-solution)
+
+:::{exercise} Splitting a string (★★☆☆☆)
+:label: str-split
+:enumerated: true
+
+Look into the `str` methods in order to split the following strings
+into sub-strings:
+
+1. Split the string `"a b c d e f"` using the space character as
+   delimiter.
+2. Split the string `"ab..cde..f..ghi..jk..l"` using the `".."`
+   delimiter.
+:::
+
+[see solution](#str-split-solution)
+
+:::{exercise} Iterating over a string (★★☆☆☆)
+:label: str-iter
+:enumerated: true
+
+Iterate over the string `"Салам"` (*Salam*/*Hello* in Kyrgyz) with a
+`for` loop and find the right `str` methods to call.
+
+1. Iterate on the characters of the string, and print each character.
+2. Iterate on the bytes of the string, and print each byte.
+3. What do you observe?
+:::
+
+[see solution](#str-iter-solution)
+
+:::{exercise} Searching into a string (★★☆☆☆)
+:label: str-search
+:enumerated: true
+
+Find all lowercase character in the string `"AbCDeFGHijkL"` and print
+them.
+:::
+
+[see solution](#str-search-solution)

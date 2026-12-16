@@ -9,7 +9,8 @@ kernelspec:
   language: rust
 ---
 
-# Polymorphism with traits
+(chp-traits-runtime-poly)=
+# Runtime polymorphism with traits
 
 :::{warning} To review
 :class: readiness-toreview
@@ -59,97 +60,6 @@ possible:
 - *Runtime* polymorphism, in which the view on the object is used
   *dynamically*.
 
-## Compile-time polymorphism
-
-In *compile-time* polymorphism, a function accepting a trait as a
-parameter will be generated multiple times by the compiler: once for
-each concrete type used with the function.
-
-To write a function that uses *compile-time* polymorphism to accept a
-trait as input argument, we use the `impl` keyword. Here is a function
-that prints the area of an object that implements the `Surface` trait:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn print_surface(s: &impl Surface) {
-  println!("Area is {}.", s.area());
-}
-```
-
-Let us define a `Rectangle` instance and use it with this function:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-let rect = Rectangle {width: 3.45, height: 10.8};
-print_surface(&rect);
-```
-
-When calling the function, we pass a *reference* to our object. The
-compiler creates a version of the `print_surface()` that accepts a
-`Rectangle` instance but only accesses it through its `Surface` trait.
-
-:::{important} Generic version
-We may have implemented the same function as a *generic* function, the
-compiler would have generated the same exact code, and the result
-would have been the same:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn print_surface_2<T: Surface>(s: &T) {
-  println!("Area is {}.", s.area());
-}
-
-print_surface_2(&rect);
-```
-:::
-
-The interest of having defined the function with a *trait* as
-argument, is that we can use it on any other type that implements that
-trait. For instance, we can define the following `Circle` structure:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-struct Circle {
-  radius: f64,
-}
-```
-
-And implement the `Surface` trait for it:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-impl Surface for Circle {
-  fn area(&self) -> f64 {
-    std::f64::consts::PI * self.radius * self.radius
-  }
-}
-```
-
-We can now define a `Circle` instance and call the `print_surface()`
-function on it:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-let circ = Circle {radius: 6.7};
-print_surface(&circ);
-```
-
-As for the call with the `rect` instance, the compiler creates a
-specific version of `print_surface()` that accepts a `Circle`
-instance.
-
-:::{important} Memory & performance
-The *compile-time* polymorphism scheme generates multiple versions of
-a function, leading to an *inflation* in the size of the generated
-binary.
-:::
-
 ## Runtime polymorphism
 
 In *runtime* polymorphism, a function accepting a trait as parameter
@@ -187,7 +97,7 @@ using a dynamic object as argument:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-fn print_surface_3(s: &dyn Surface) {
+fn print_surface(s: &dyn Surface) {
   println!("Area is {}.", s.area());
 }
 ```
@@ -198,7 +108,7 @@ polymorphism:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-print_surface_3(&circ);
+print_surface(&circ);
 ```
 
 :::{important} Memory & performance
@@ -254,4 +164,3 @@ elements instead of borrowing them. In an ordinary, single-file Rust
 program, `Vec<&dyn Surface>` would work perfectly well as long as
 `rect` and `circ` outlive the vector.
 :::
-

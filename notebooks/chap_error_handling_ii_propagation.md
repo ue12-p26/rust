@@ -1,5 +1,5 @@
 ---
-title: Error handling (iv) - Error trait
+title: Error handling (ii) - Propagation
 ---
 
 :::{toc}

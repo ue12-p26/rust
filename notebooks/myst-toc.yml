@@ -8,6 +8,8 @@ project:
     - title: Preliminaries
       children:
 
+        - file: ack.md
+
         - file: chap_introduction.md
           children:
             # - file: intro_cea.md
@@ -23,7 +25,9 @@ project:
             - file: course_readiness.md
             - file: course_ex.md
             - file: course_bash_ex.md
+            - file: missing_cmd_line_tools.md
             - file: course_rust_ex.md
+            - file: course_attachments.md
 
         - file: chap_environment_i_installing_compiling.md
           children:
@@ -38,7 +42,6 @@ project:
             - file: env_vars.md
             - file: env_var_path.md
             - file: cargo_inst_crate.md
-            - file: missing_rust_tools.md
             - file: cargo_init.md
             - file: cargo_build.md
             - file: cargo_run.md
@@ -93,9 +96,7 @@ project:
         - file: chap_types_iii_strings.md
           children:
             - file: str_literals.md
-            - file: str_raw.md
-            - file: str_bytes.md
-            - file: utf8.md
+            - file: str_type.md
 
         - file: chap_io_i_printing.md
           children:
@@ -128,54 +129,89 @@ project:
             - file: while_let.md
             - file: match.md
 
+        - file: chap_memory_ii_ownership.md
+          children:
+            - file: ownership.md
+            - file: passing.md
+            - file: copying.md
+            - file: moving.md
+            - file: cloning.md
+            - file: returning.md
+
         - file: chap_types_v_structs.md
           children:
             - file: struct_intro.md
             - file: regular_struct.md
             - file: tuple_struct.md
 
-        - file: chap_functions_ii_methods.md
+        - file: chap_memory_iii_borrowing.md
           children:
-            - file: methods.md
-            - file: instance_methods.md
-            - file: static_methods.md
-            - file: builder_setters.md
-            - file: setter_methods.md
-            - file: enum_methods.md
-
-        - file: chap_polymorphism_i_generics.md
-          children:
-            - file: poly.md
-            - file: generics.md
-            - file: gen_enum.md
-            - file: gen_fct.md
-            - file: gen_struct.md
-
-        - file: chap_error_handling_i_option.md
-          children:
-            - file: option.md
-
-        - file: chap_types_vi_vec_string.md
-          children:
-            - file: vec.md
-            - file: string.md
-
-        - file: chap_memory_ii_ownership.md
-          children:
-            - file: ownership.md
+            - file: borrowing.md
             - file: ref.md
             - file: slices.md
 
-    - title: Proficiency
-      children:
+        - file: chap_functions_ii_methods.md
+          children:
+            - file: methods.md
+            - file: static_methods.md
+            - file: instance_methods.md
+            - file: enum_methods.md
+
+        - file: chap_functions_iii_getters_setters.md
+          children:
+            - file: encapsulation.md
+            - file: getter_methods.md
+            - file: setter_methods.md
+            - file: builder_setters.md
+
+        - file: chap_polymorphism_i_generics.md
+          children:
+            - file: compile_time_poly.md
+            - file: generics.md
+            - file: gen_enum.md
 
         - file: chap_polymorphism_ii_traits.md
           children:
             - file: traits.md
-            - file: trait_poly.md
-            - file: trait_default_impl.md
+            - file: trait_comptime_poly.md
+            - file: trait_bounds.md
 
-        - file: chap_polymorphism_iii_enum.md
+        - file: chap_polymorphism_iii_generic_struct_fct.md
+          children:
+            - file: gen_struct.md
+            - file: gen_fct.md
+
+        - file: chap_types_vi_option_vec.md
+          children:
+            - file: option.md
+            - file: vec.md
+
+        - file: chap_types_vii_strings_cont.md
+          children:
+            - file: str_slices.md
+            - file: string.md
+            - file: str_bytes.md
+            - file: str_raw.md
+            - file: utf8.md
+
+    - title: Proficiency
+      children:
+
+        - file: chap_design_i.md
+          children:
+            - file: builder_pattern.md
+            - file: iter.md
+
+        - file: chap_polymorphism_iv_traits.md
+          children:
+            - file: runtime_poly.md
+            - file: trait_runtime_poly.md
+            - file: trait_downcast.md
+            - file: trait_default_impl.md
+            - file: where_clause.md
+            - file: bound_method.md
+
+        - file: chap_polymorphism_v_enum.md
           children:
             - file: enum_poly.md
 
@@ -187,17 +223,17 @@ project:
             - file: macro_derive.md
             - file: macro_attr.md
 
-        - file: chap_functions_iii.md
+        - file: chap_functions_iv.md
           children:
             - file: memory_passing_value.md
             - file: closures.md
 
-        - file: chap_polymorphism_iv_generic_traits.md
+        - file: chap_polymorphism_vi_generic_traits.md
           children:
             - file: gen_methods.md
             - file: gen_traits.md
 
-        - file: chap_memory_iii_lifetimes.md
+        - file: chap_memory_iv_lifetimes.md
           children:
             - file: lifetimes.md
 
@@ -206,24 +242,24 @@ project:
             - file: project.md
             - file: project_toml.md
 
-        - file: chap_types_vii_sequences.md
+        - file: chap_types_viii_sequences.md
           children:
             - file: coll_intro.md
             - file: vec_deque.md
             - file: linked_list.md
 
-        - file: chap_types_viii_hashes.md
+        - file: chap_types_ix_hashes.md
           children:
             - file: hashmap.md
             - file: hashset.md
 
-        - file: chap_types_ix_trees.md
+        - file: chap_types_x_trees.md
           children:
             - file: btreemap.md
             - file: btreeset.md
             - file: binaryheap.md
 
-        - file: chap_memory_iv_collections.md
+        - file: chap_memory_v_collections.md
           children:
             - file: safe_access.md
             - file: coll_borrow.md
@@ -231,29 +267,28 @@ project:
     - title: Expertise
       children:
 
-        - file: chap_memory_v_pointers.md
+        - file: chap_memory_vi_pointers.md
           children:
             - file: box.md
             - file: deref.md
             - file: drop.md
 
-        - file: chap_polymorphism_v_traits.md
+        - file: chap_polymorphism_vii_traits.md
           children:
             - file: traits_in_fields.md
             - file: boxed_trait.md
-            - file: trait_bounds.md
 
-        - file: chap_error_handling_ii_panic_result.md
+        - file: chap_error_handling_i_panic_result.md
           children:
             - file: panic.md
             - file: result.md
 
-        - file: chap_error_handling_iii_propagation.md
+        - file: chap_error_handling_ii_propagation.md
           children:
             - file: err_prop_manual.md
             - file: err_prop_auto.md
 
-        - file: chap_error_handling_iv_error_trait.md
+        - file: chap_error_handling_iii_error_trait.md
           children:
             - file: error.md
             - file: err_box.md
@@ -265,7 +300,7 @@ project:
             - file: fs.md
             - file: file.md
 
-        - file: chap_memory_vi_ref_counters.md
+        - file: chap_memory_vii_ref_counters.md
           children:
             - file: rc.md
             - file: refcell.md
@@ -309,12 +344,13 @@ project:
 
         - file: chap_project_ii_modules.md
           children:
+            - file: module.md
             - file: folder_mod.md
             - file: sub_mod.md
             - file: repub_mod.md
             - file: mult_crates.md
 
-        - file: chap_memory_vii_cow.md
+        - file: chap_memory_viii_cow.md
           children:
             - file: cow.md
 
@@ -329,7 +365,7 @@ project:
             - file: bitwise_and.md
             - file: bitwise_shift.md
 
-        - file: chap_error_handling_v.md
+        - file: chap_error_handling_iv.md
           children:
             - file: err_msg_alloc.md
             - file: int_overflow.md
@@ -338,19 +374,68 @@ project:
           children:
             - file: doc.md
 
-        - file: chap_design.md
+        - file: chap_design_ii.md
           children:
-            - file: builder_pattern.md
             - file: visitor_pattern.md
 
     - title: Appendices
       children:
+
+        - file: chap_handson.md
+          children:
+            - file: expect.md
+            - file: handson_asteroids.md
+            - file: handson_breakout.md
+            - file: handson_centipede.md
+            - file: handson_concurrent_web_server.md
+            - file: handson_convex.md
+            - file: handson_conways_game_of_life.md
+            - file: handson_dijkstra.md
+            - file: handson_donkey_kong.md
+            - file: handson_drawing.md
+            - file: handson_eight_queens.md
+            - file: handson_forest_fire.md
+            - file: handson_frogger.md
+            - file: handson_fruity_frank.md
+            - file: handson_galaga.md
+            - file: handson_graph_coloring.md
+            - file: handson_hamming_code.md
+            - file: handson_huffman_coding.md
+            - file: handson_knapsack.md
+            - file: handson_langtons_ant.md
+            - file: handson_latin_square.md
+            - file: handson_lempel.md
+            - file: handson_log_analyzer.md
+            - file: handson_maze.md
+            - file: handson_minimum_spanning_tree.md
+            - file: handson_monte_carlo.md
+            - file: handson_mspacman.md
+            - file: handson_pacman.md
+            - file: handson_pong.md
+            - file: handson_parallel_sorting.md
+            - file: handson_qbert.md
+            - file: handson_random_walk.md
+            - file: handson_rogue.md
+            - file: handson_rule110.md
+            - file: handson_run_length_enc.md
+            - file: handson_sequence_align.md
+            - file: handson_sequences.md
+            - file: handson_sierpinski_carpet.md
+            - file: handson_snake.md
+            - file: handson_sorting_algorithms.md
+            - file: handson_space_invaders.md
+            - file: handson_sudoku.md
+            - file: handson_tetris.md
+            - file: handson_tower_of_hanoi.md
+            - file: handson_travelling_salesman.md
+            - file: handson_vigenere.md
 
         - file: chap_solutions.md
           children:
             - file: sol_cargo.md
             - file: sol_ctrl.md
             - file: sol_enum.md
+            - file: sol_env.md
             - file: sol_fct.md
             - file: sol_gen.md
             - file: sol_int.md

@@ -1,5 +1,5 @@
 ---
-title: Functions (iii)
+title: Types (viii) - Sequences
 ---
 
 :::{toc}

@@ -11,13 +11,13 @@ kernelspec:
 
 # Struct exercises
 
-## Rectangle area
+## Point distance
 
-:::{solution} rect-area
-:label: rect-area-solution
+:::{solution} point-dist
+:label: point-dist-solution
 :::
 
-The rectangle structure has two fields `width` and `height`:
+The `Point` structure has two fields `x` and `y`:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -28,41 +28,57 @@ The rectangle structure has two fields `width` and `height`:
 ```{code-cell} rust
 :class: seq-start badges border
 
-struct Rect {
-  width: u32,
-  height: u32,
+struct Point {
+  x: i32,
+  y: i32,
 }
 ```
 
-The `area` method takes a reference on `self` and does its computing:
+The `new()` constructor takes the two values for `x` and `y`:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-impl Rect {
-  fn area(&self) -> u32 {
-    self.width * self.height
+impl Point {
+
+  fn new(x: i32, y: i32) -> Self {
+    Self { x, y }
   }
 }
 ```
 
-Here is a call to `area()` on an example of instance:
+The `distance()` method takes references on both `self` and another
+instance (`other`):
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+impl Point {
+  fn distance(&self, other: &Point) -> i32 {
+    let dx = self.x - other.x;
+    let dy = self.y - other.y;
+    (if dx < 0 {-dx} else {dx}) + (if dy < 0 {-dy} else {dy})
+  }
+}
+```
+
+Here is a call to `distance()` on an example of instance:
 
 ```{code-cell} rust
 :class: seq-stop badges border
 
-let rect = Rect { width: 10, height: 20 };
-rect.area()
+let p1 = Point::new(-10, 20);
+let p2 = Point::new(5, 1);
+p1.distance(&p2)
 ```
 
-## Rectangle & square
+## Terminal
 
-:::{solution} rect-square
-:label: rect-square-solution
+:::{solution} terminal
+:label: terminal-solution
 :::
 
-The rectangle structure may be implemented as following, using 32-bit
-floats:
+Here is a possible structure for modelling a computer terminal:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -73,265 +89,115 @@ floats:
 ```{code-cell} rust
 :class: seq-start badges border
 
-struct Rect {
-  width: f32,
-  height: f32,
+#[derive(Debug)]
+struct Term {
+  width: u16,
+  height: u16,
+  bg: u8,
+  fg: u8,
 }
 ```
 
-The default constructor takes both the `width` and the `height` to
-build a new `Rect` object:
+We implement the `new()` constructor:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-impl Rect {
+impl Term {
 
-  fn new(width: f32, height: f32) -> Self {
+  fn new(width: u16, height: u16) -> Self {
     Self {
       width,
       height,
+      bg: 0,
+      fg: 15,
     }
   }
 }
 ```
 
-The `square()` constructor takes only one `f32` value as argument. It is
-used to set both `width` and `height`:
+The getter methods:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-impl Rect {
-  fn square(sz: f32) -> Self {
-    Self {
-      width: sz,
-      height: sz,
-    }
+impl Term {
+
+  fn width(&self) -> u16 {
+    self.width
+  }
+
+  fn height(&self) -> u16 {
+    self.height
   }
 }
 ```
 
-Here is an example of building a regular rectangle:
+The builder setter methods for the colors:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let a_rect = Rect::new(5.0, 4.5);
-(a_rect.width, a_rect.height)
-```
+impl Term {
 
-The same for a square:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let a_square = Rect::square(10.0);
-(a_square.width, a_square.height)
-```
-
-## Postal mail
-
-:::{solution} postal-mail
-:label: postal-mail-solution
-:::
-
-Here is a possible structure for modelling a postal mail:
-
-```{code-cell} rust
-:tags: [remove-cell]
-
-:clear
-```
-
-```{code-cell} rust
-:class: seq-start badges border
-
-struct Mail {
-  recipient: &'static str,
-  sender: &'static str,
-  weight: f32,
-  priority: bool,
-}
-```
-
-:::{note} Static string
-In place of the static string `&'static str`, which only allows us to
-pass a hard-coded string, we should have used a string slice with a
-lifetime `&'a str` (see [Lifetimes](#chp-lifetimes)) or a heap string
-`String` (see [`String`](#chp-string)).
-:::
-
-We implement the `new()` constructor and the builder setters for
-`weight` and `priority`:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-impl Mail {
-
-  fn new(recipient: &'static str, sender: &'static str) -> Self {
-    Self {
-      recipient,
-      sender,
-      weight: 20.0,
-      priority: false,
-    }
-  }
-
-  fn with_weight(mut self, weight: f32) -> Self {
-    self.weight = weight;
+  fn with_bg(mut self, c: u8) -> Self {
+    self.bg = c;
     self
   }
 
-  fn with_priority(mut self, priority: bool) -> Self {
-    self.priority = priority;
+  fn with_fg(mut self, c: u8) -> Self {
+    self.fg = c;
     self
   }
 }
 ```
 
-An example of `Mail` instance:
+The setter methods:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let mail = Mail::new(
-  "RMN 254 rue de Bercy 75577 Paris Cedex 12",
-  "Marcel Dupond 3 rue de Bruxelles 59000 Lille")
-  .with_weight(100.0)
-  .with_priority(true);
+impl Term {
+
+  fn set_width(&mut self, width: u16) {
+    self.width = width;
+  }
+
+  fn set_height(&mut self, height: u16) {
+    self.height = height;
+  }
+}
 ```
 
-The content of the instance:
+An example of a `Term` instance:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+let mut term = Term::new(80, 60).with_fg(11).with_bg(12);
+```
+
+Here the content of the instance:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+term
+```
+
+We can change the width and the height:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+term.set_width(100);
+term.set_height(80);
+```
+
+And use the getter methods to access the values:
 
 ```{code-cell} rust
 :class: seq-stop badges border
 
-(mail.recipient, mail.sender, mail.weight, mail.priority)
-```
-
-## Book
-
-:::{solution} book-ex
-:label: book-ex-solution
-:::
-
-We define the `Book` structure, its constructor and three access
-functions to access the values of the three fields:
-
-```{code-cell} rust
-:tags: [remove-cell]
-
-:clear
-```
-
-```{code-cell} rust
-:class: seq-start badges border
-
-struct Book {
-  title:  &'static str,
-  author: &'static str,
-  year:   i16,
-}
-
-impl Book {
-
-  fn new(title: &'static str, author: &'static str, year: i16) -> Self {
-    Self {
-      title,
-      author,
-      year,
-    }
-  }
-
-  fn title(&self) -> &'static str {
-    self.title
-  }
-
-  fn author(&self) -> &'static str {
-    self.author
-  }
-
-  fn year(&self) -> i16 {
-    self.year
-  }
-}
-```
-
-Here is an example of usage of the *constructor* and the *access
-functions*:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let book = Book::new("Robinson Crusoe", "Daniel Defoe", 1719);
-(book.title(), book.author(), book.year())
-```
-
-In both the *constructor function* and the *access functions*, the idea
-is to *encapsulate* the construction and the access. If later we need
-to *run code* during construction or access, it will be easy inserted
-inside the function.
-
-## Square area
-
-:::{solution} square-area
-:label: square-area-solution
-:::
-
-We define a `struct` named `Square` that we can define be either giving
-the area or the side length. From one value the constructor function
-computes the other, leaving the original value untouched. This example
-shows how we can force to run the same computation for each constructed
-object:
-
-```{code-cell} rust
-:tags: [remove-cell]
-
-:clear
-```
-
-```{code-cell} rust
-:class: seq-start badges border
-
-struct Square {
-  a: f32,
-  area: f32,
-}
-
-impl Square {
-  fn new(mut a: f32, mut area: f32) -> Self {
-    if a < 0.0 {
-      a = area.sqrt();
-    }
-    if area < 0.0 {
-      area = a * a;
-    }
-    Self {
-      a,
-      area,
-    }
-  }
-
-  fn a(&self) -> f32 {
-    self.a
-  }
-
-  fn area(&self) -> f32 {
-    self.area
-  }
-}
-```
-
-Excepted the representation error, the original value of the area of
-the following square is untouched, while the re-computed area
-propagates an error:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let c = Square::new(-1.0, 1.0001);
-println!("a={:.10}, a*a={:.10}", c.a(), c.area());
-println!("a={:.10}, a*a={:.10} (recomputed)", c.a(), c.a() * c.a());
+(term.width(), term.height())
 ```

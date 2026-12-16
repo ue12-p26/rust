@@ -1,5 +1,5 @@
 ---
-title: Design
+title: Types (vii) - Strings (continued)
 ---
 
 :::{toc}

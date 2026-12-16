@@ -211,6 +211,14 @@ fn foo() -> Result<i32, &'static str> {
 foo().unwrap_or_else(|e| { println!("{e}") ; 0 })
 ```
 
+## Failure is not an option
+
+:::{figure} media/failure_is_not_an_option.svg
+:name: fig-failure-not-an-option
+:alt: Failure is not an option
+:width: 60%
+:::
+
 :::{danger} TODO
 :class: readiness-todo
 

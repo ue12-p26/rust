@@ -1,5 +1,5 @@
 ---
-title: Polymorphism (v) - Traits
+title: Design (ii)
 ---
 
 :::{toc}

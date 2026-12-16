@@ -1,5 +1,5 @@
 ---
-title: Types (ix) - Trees
+title: Polymorphism (v) - Enum
 ---
 
 :::{toc}

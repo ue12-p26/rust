@@ -12,8 +12,9 @@ kernelspec:
 (chp-slices)=
 # Slices
 
-A *slice* is a *reference* to a part of an array-like structure (e.g.:
-[array](#chp-arrays), [`Vec`](#chp-vec), [`String`](#chp-string)).
+A *slice* is a *reference* to a part of an
+[array](https://doc.rust-lang.org/std/primitive.array.html)-like
+structure.
 
 :::{important} The type of a slice
 The type of a *slice* is `&[T]`. `[T]` is itself the type of an array of
@@ -60,7 +61,7 @@ reference. Here are some examples of slices of the same object `a`:
 &a[..];   // All elements.
 ```
 
-## Array slices
+## Constructing array slices
 
 Array slices have type `&[T]`, and can be constructed from any array using
 the *ampersand* operator and a range. Here are some examples of array
@@ -82,29 +83,12 @@ let v = vec![-33i8, 5, -14, 10, 55];
 println!("Slice [1..3]: {:?}", &v[1..3]);
 ```
 
-Slices from an array or a `Vec` object have exactly the same type `&[T]`.
-This means we can write functions that accept an array slice, and we will
-be able to run it on either a vector or an array. In Rust, functions that
-need to access a vector or an array accept instead a slice in order to be
-versatile. Example:
+## Slice methods
 
-```{code-cell} rust
-fn foo(x: &[i16]) {
-  println!("Slice received by foo: {:?}", x);
-}
-
-let a = [-10i16, 4, 8, -4, 12];
-let v = vec![-33i16, 5, -14, 10, 55];
-foo(&a[1..3]);
-foo(&v[..4]);
-```
-
-:::{important} Slice methods
 Many very useful general methods are available for slices. See
 {numref}`tab-slice-methods` for a list of them and
 [slice](https://doc.rust-lang.org/std/primitive.slice.html) for the full
 list.
-:::
 
 :::{list-table} Some methods of slice
 :name: tab-slice-methods
@@ -131,152 +115,3 @@ list.
 * - `starts_with(sub_slice)`
   - Test if a string starts with a pattern.
 :::
-
-(chp-str-slices)=
-## String slices
-
-The [str](https://doc.rust-lang.org/std/primitive.str.html) type
-represents an *unsized* UTF-8 string (see [UTF-8](#chp-utf8)). The
-characters are stored as a sequence of *bytes*. The `str` type is thus a
-`[u8]` unsize type with a UTF-8 validation layer.
-
-Like any `[T]` unsize type, `str` is not usable as such, but only as a
-slice. As for other slices, `&str` is a *fat pointer* that stores a
-pointer to the start of the string and the length of the string. The
-length is only known at *runtime*.
-
-### Defining a string slice
-
-We may define a string slice using a literal string:
-
-```{code-cell} rust
-let s = "abcdef";
-s
-```
-
-A literal string is itself a string slice, with a *static lifetime*. It
-is stored inside the compiled program and hence, when loaded, resides
-inside the read-only memory of the process (i.e.: where the code and
-constant data reside).
-
-Here is the same definition as above with the type made explicit:
-
-```{code-cell} rust
-let s: &'static str = "abcdef";
-s
-```
-
-### Passing strings to functions
-
-The following function accepts only a reference to a `String` object:
-
-```{code-cell} rust
-fn foo(s: &String) {
-  println!("s: {s}");
-}
-
-let my_string = String::from("ABC");
-foo(&my_string);
-```
-
-While the following function accepts a string slice, which allows us to
-use either a `String` object or a slice on a string literal. The function
-will not see the difference:
-
-```{code-cell} rust
-fn foo(s: &str) {
-  println!("s: {s}");
-}
-
-let s1 = "ABC";
-let s2 = String::from("DEF");
-foo(&s1);
-foo(&s2);
-```
-
-:::{note} Automatic conversion
-In our example `&s2` is of type `&String`. Rust automatically converts it
-into `&str` because `String` implements the
-[Deref](https://doc.rust-lang.org/std/ops/trait.Deref.html) trait for
-`str`.
-:::
-
-### `str` methods
-
-:::{important} `str` methods
-In addition to methods provided by the generic slice, the string slice
-`str` defines specific ones and also improves some of the generic ones.
-See {numref}`tab-str-methods` for a list of them and
-[str](https://doc.rust-lang.org/std/primitive.str.html) for a full list.
-Read well the documentation of methods returning a string, some methods
-return a `&str` (when no modification is done), while others return a
-`String`.
-:::
-
-:::{list-table} Some methods of str
-:name: tab-str-methods
-:header-rows: 1
-:align: center
-
-* - Method
-  - Description
-* - `bytes()`
-  - Get an iterator on the bytes.
-* - `chars()`
-  - Get an iterator on the characters.
-* - `find(pattern)`
-  - Search forward for a pattern.
-* - `from_utf8(bytes)`
-  - Convert a slice of bytes into a string slice.
-* - `replace(pattern, s)`
-  - Replace all matches of the pattern with the string s.
-* - `rfind(pattern)`
-  - Search backward for a pattern.
-* - `to_lowercase()`
-  - Convert the string into lowercase.
-* - `to_string()`
-  - Convert to a `String` object.
-* - `to_uppercase()`
-  - Convert the string into uppercase.
-* - `trim()`
-  - Remove white spaces at both ends of the string.
-:::
-
-:::{exercise} Splitting a string
-:label: str-split
-:enumerated: true
-
-Look into the `str` methods in order to split the following strings into
-sub-strings:
-
-1. Split the string `"a b c d e f"` using the space character as
-   delimiter.
-2. Split the string `"ab..cde..f..ghi..jk..l"` using the `".."`
-   delimiter.
-:::
-
-[see solution](#str-split-solution)
-
-:::{exercise} Iterating over a string
-:label: str-iter
-:enumerated: true
-
-Iterate over the string `"Салам"` (*Salam*/*Hello* in Kyrgyz) with a `for`
-loop and by finding the right `str` methods to call.
-
-1. Iterate on the characters of the string, and print each character.
-2. Iterate on the bytes of the string, and print each byte.
-3. What do you observe?
-:::
-
-[see solution](#str-iter-solution)
-
-:::{exercise} Searching into a string
-:label: str-search
-:enumerated: true
-
-Find all lowercase character in the string `"AbCDeFGHijkL"` and print
-them.
-:::
-
-[see solution](#str-search-solution)

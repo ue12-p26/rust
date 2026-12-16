@@ -1,5 +1,5 @@
 ---
-title: Types (vii) - Sequences
+title: Polymorphism (vii) - Traits
 ---
 
 :::{toc}

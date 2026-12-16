@@ -22,10 +22,10 @@ std::panic::set_hook(Box::new(|info| {
 ```
 
 The generic enum
-[Option<T>](https://doc.rust-lang.org/std/option/enum.Option.html) is
-defined inside the standard library and is used everywhere in Rust to
-handle the Value/No-value case. It allows to declare and handle the
-possiblity of the absence of value.
+[Option<T>](https://doc.rust-lang.org/std/option/enum.Option.html) (see
+[Generic enum](#chp-gen-enum)) is defined inside the standard library and
+is used everywhere in Rust to handle the Value/No-value case. It allows
+to declare and handle the possiblity of the absence of value.
 
 Some of the methods of `Option<T>` are presented in
 {numref}`tab-option-methods`. See
@@ -121,7 +121,8 @@ The `Option<T>` type is a *generic enum type* (see
 represents the No-value case, and a `Some(T)` variant that represents a
 value.
 
-Here the definition of `Option<T>` inside the standard library:
+Here is a simplified version of the definition of `Option<T>` inside the
+standard library:
 
 ```{code-cell} rust
 :tags: [skip-execution]
@@ -186,7 +187,7 @@ x.expect("A value is required !")
 ## Returning an Option<T>
 
 Many functions return an `Option<T>` in order to handle the possibility
-of absence of value.
+of an absence of value.
 
 For instance the `find()` method of the `str` type that searches for a
 pattern inside a string returns an `Option<usize>` in order to handle
@@ -232,8 +233,9 @@ if let Some(v) = x {
 }
 ```
 
-In the following example, we loop on all elements of `x`, taking them
-one by one until there is no element left and `pop` returns `None`:
+In this other example, we loop on all elements returned by an iterator.
+The loop stops when the iterator method `next()` returns `None`, which
+happens when there is no remaining element:
 
 ```{code-cell} rust
 let mut i = 3..10;

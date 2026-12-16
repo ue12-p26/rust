@@ -72,6 +72,7 @@ for i in 0..10 {
 println!("")
 ```
 
+(chp-naming-conventions)=
 ## Naming conventions
 
 In Rust, naming conventions (see [Naming conventions](#chp-naming)) are

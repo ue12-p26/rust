@@ -1,5 +1,5 @@
 ---
-title: Types (vi) - Vec & String
+title: Memory (vi) - Smart pointers
 ---
 
 :::{toc}

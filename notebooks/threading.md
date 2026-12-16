@@ -25,8 +25,8 @@ Thread execution (from Wikipedia)
 
 With threading we can design applications that use:
 
-- *Concurrent programming*.
-- *parallel programming*.
+- [Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing).
+- [Parallel computing](https://en.wikipedia.org/wiki/Parallel_computing).
 - *both*.
 
 In *concurrent programming*:

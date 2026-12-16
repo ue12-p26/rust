@@ -12,7 +12,7 @@ kernelspec:
 # Regular struct
 
 In Rust, a structure is defined using the `struct` keyword, as in the
-following example that defines a `Book` data type:
+following example that defines a `Rect` data type:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -23,10 +23,11 @@ following example that defines a `Book` data type:
 ```{code-cell} rust
 :class: seq-start badges border
 
-struct Book {
-  title:  &'static str,
-  author: &'static str,
-  year:   i16,
+struct Rect {
+  x: i64,
+  y: i64,
+  width: usize,
+  height: usize,
 }
 ```
 
@@ -36,10 +37,11 @@ field:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let book1 = Book {
-  title: "La Nuit du carrefour",
-  author: "Georges Simenon",
-  year: 1931,
+let r1 = Rect {
+  x: 10,
+  y: -5,
+  width: 75,
+  height: 30,
 };
 ```
 
@@ -49,7 +51,7 @@ on the instance:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-(book1.title, book1.author, book1.year)
+(r1.x, r1.y, r1.width, r1.height)
 ```
 
 :::{tip} Field Init Shorthand
@@ -62,22 +64,24 @@ If we define the three following variables:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let title = "Mon ami Maigret";
-let author = "Georges Simenon";
-let year: i16 = 1949;
+let x = 2;
+let y = 18;
+let width = 200;
+let height = 300;
 ```
 
-We can use them to create a `Book` instance. The names of the variables,
+We can use them to create a `Rect` instance. The names of the variables,
 because they match the names of the fields, will be used by the compiler
-to know how to initialize the `Book` instance:
+to know how to initialize the `Rect` instance:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let book3 = Book {
-  title,
-  author,
-  year,
+let r2 = Rect {
+  x,
+  y,
+  width,
+  height,
 };
 ```
 
@@ -86,21 +90,21 @@ Here is the instance's content:
 ```{code-cell} rust
 :class: seq-cont badges border
 
-(book3.title, book3.author, book3.year)
+(r2.x, r2.y, r2.width, r2.height)
 ```
 
 :::{tip} Struct Update Syntax
 The *Struct Update Syntax* allows to create a new object from an
-existing object. In the following code, we use the fields from `book1`
-to complete the missing fields in `book2`:
+existing object. In the following code, we use the fields from `r1`
+to complete the missing fields in `r3`:
 :::
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-let book2 = Book {
-  title: "Le Chien jaune",
-  ..book1
+let r3 = Rect {
+  width: 380,
+  ..r1
 };
 ```
 
@@ -109,7 +113,7 @@ Here is the result:
 ```{code-cell} rust
 :class: seq-stop badges border
 
-(book2.title, book2.author, book2.year)
+(r3.x, r3.y, r3.width, r3.height)
 ```
 
 For constructing an object, we do not usually use directly the curly

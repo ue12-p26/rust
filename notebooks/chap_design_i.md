@@ -1,5 +1,5 @@
 ---
-title: Error handling (i) - Option
+title: Design (i)
 ---
 
 :::{toc}

@@ -9,6 +9,7 @@ kernelspec:
   language: rust
 ---
 
+(chp-doc-comments)=
 # Documenting items
 
 A special style comment exists, the **Documentation Comments**.

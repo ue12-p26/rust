@@ -1,5 +1,5 @@
 ---
-title: Memory (ii) - Ownership & references
+title: Memory (ii) - Ownership
 ---
 
 :::{toc}

@@ -1,5 +1,5 @@
-(chp-missing-rust-tools)=
-# Missing Rust tools
+(chp-missing-tools)=
+# Missing command line tools
 
 :::{warning} To review
 :class: readiness-toreview
@@ -9,7 +9,7 @@
 This chapter lists in a table the various tools that may be used in
 bash examples.
 In case your system is missing one tool, refer to
-{numref}`tab-missing-rust-tools` to known which package provides it.
+{numref}`tab-missing-tools` to known which package provides it.
 
 The table's columns have the following meaning:
 
@@ -24,7 +24,7 @@ The table's columns have the following meaning:
   [Install a crate with Cargo](#chp-cargo-inst-crate).
 
 ```{list-table} How to install a missing tool
-:name: tab-missing-rust-tools
+:name: tab-missing-tools
 :header-rows: 1
 :align: center
 

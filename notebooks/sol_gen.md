@@ -45,34 +45,6 @@ let c2 = Color::<u8, u16>::Rgb(0x60, 0x70, 0x80);
 (c1, c2)
 ```
 
-## Generic function for getting env vars
-
-:::{solution} gen-fct-env-var
-:label: gen-fct-env-var-solution
-:::
-
-```{code-cell} rust
-use std::env;
-use std::str::FromStr;
-
-fn get_env_or_default<T: FromStr>(key: &str, default: T) -> T {
-  if let Ok(s) = env::var(key) {
-    if let Ok(val) = s.parse::<T>() {
-      val
-    } else {
-      default
-    }
-  } else {
-    default
-  }
-}
-
-let host: String = get_env_or_default("HOST", "localhost".to_string());
-let port: u16 = get_env_or_default("PORT", 8080);
-
-println!("Server starting on {}:{}", host, port);
-```
-
 ## Integer wrapper
 
 :::{solution} int-wrapper
@@ -120,4 +92,89 @@ let a = MyInt::new(20);
 let b = MyInt::new(32);
 println!("{} {} {}", a.value(), a.doubled(), a.is_power_of_two());
 println!("{} {} {}", b.value(), b.doubled(), b.is_power_of_two());
+```
+
+## Bubble sort
+
+:::{solution} gen-fct-sort
+:label: gen-fct-sort-solution
+:::
+
+The [Bubble sort](https://en.wikipedia.org/wiki/Bubble_sort) algorithm
+may be implemented as following:
+
+```{code-cell} rust
+:tags: [remove-cell]
+
+:clear
+```
+
+```{code-cell} rust
+:class: seq-start badges border
+
+fn bubble_sort<T: std::cmp::PartialOrd + Clone>(a: &mut[T]) {
+
+  // Start from second element and loop up to the end
+  let mut i = 1usize;
+  while i < a.len() {
+
+    // Move up the current element to its right place
+    let mut j = i;
+    while j > 0 && a[j] < a[j-1] {
+
+      // Swap elements
+      (a[j], a[j-1]) = (a[j-1].clone(), a[j].clone());
+
+      j -= 1;
+    }
+
+    // Go to next element
+    i += 1;
+  }
+}
+```
+
+:::{important} Trait bounds
+The `T` type must be comparable (`PartialOrd`) and clonable (`Clone`).
+:::
+
+We can test on an integer array:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+let mut a = [12, -3, 5, 20, 7, -13, 8, 1];
+bubble_sort(&mut a[..]);
+a
+```
+
+We may define the following enum type to test our sorting function.
+The traits `PartialEq`, `PartialOrd` and `Clone` are required by our
+function, the `Debug` trait is for printing:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+#[derive(Debug, PartialEq, PartialOrd, Clone)]
+enum Color {
+  White,
+  Black,
+  Red,
+  Blue,
+  Green,
+  Yellow,
+  Magenta,
+  Cyan,
+}
+```
+
+We test our custom type with the following array:
+
+```{code-cell} rust
+:class: seq-stop badges border
+
+let mut b = [Color::Cyan, Color::Red, Color::White, Color::Yellow,
+  Color::Black, Color::Green, Color::Blue, Color::Magenta];
+bubble_sort(&mut b[..]);
+b
 ```
