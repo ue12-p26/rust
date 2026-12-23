@@ -12,14 +12,9 @@ kernelspec:
 (chp-result)=
 # Result
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The generic [Result<T, E>](https://doc.rust-lang.org/std/result/enum.Result.html)
-enum serves to transmit a *recoverable* error. It is used to return a
-value from a function when an error is possible. The enum is made to
+enum is used to transmit a *recoverable* error. It returns a value
+from a function when an error is possible. The enum is made to
 transport either the *value* through its `Ok(T)` variant or the *error*
 through its `Err(E)` variant.
 
@@ -163,9 +158,8 @@ Like `Option`, `Result` offers methods to *unwrap* the contained value,
 or handle the error.
 
 Using `unwrap()` we can get the value directly but it will trigger a
-*panic* if it is an error. In the following example we try to open the
-file `hello.txt` for reading, but it will fail if the file does not
-exist:
+*panic* if it is an error. In the following example the function
+`foo()` always returns an error:
 
 ```{code-cell} rust
 :tags: [raises-exception]
@@ -213,14 +207,47 @@ foo().unwrap_or_else(|e| { println!("{e}") ; 0 })
 
 ## Failure is not an option
 
+### Be careful to not confuse
+
+`Option` and `Result`:
+
+- `Option` is made to handle the case of an *absence of value*.
+- `Result` is made to handle the case of a *processing failure*.
+
 :::{figure} media/failure_is_not_an_option.svg
 :name: fig-failure-not-an-option
 :alt: Failure is not an option
 :width: 60%
 :::
 
-:::{danger} TODO
-:class: readiness-todo
+:::{exercise} Option or Result? (★☆☆☆☆)
+:label: option-or-result
+:enumerated: true
 
-Add exercise.
+These two examples illustrate the difference of usage between the
+`Option` and `Result` enums.
+
+**Option:** an element that is not present.
+
+1. Write a function `find()` that takes a string and a character and
+   returns the index of the first occurrence of that character inside
+   the string, as an `Option`.
+2. The function must return `None` when the character is absent from
+   the string, and `Some(index)` otherwise.
+3. Test the function with the characters `'c'` and `'z'` on the string
+   `"abcde"`.
+
+**Result:** a processing failure.
+
+1. Write a function `divide()` that takes two integers `a` and `b` and
+   returns the result of the integer division `a / b` as a `Result`.
+2. The function must return an `Err` value when trying to divide by
+   zero, and `Ok` otherwise.
+3. Test the function with the couple of values `(10, 2)` and `(10, 0)`.
+
+On `find()`, the no-value case (no match) is a normal situation, so it
+is represented by `None`. On `divide()`, dividing by zero is a
+*failure* of the processing, so it is represented by `Err`.
 :::
+
+[see solution](#option-or-result-solution)

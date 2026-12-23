@@ -11,11 +11,6 @@ kernelspec:
 
 # Panic
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The [panic!()](https://doc.rust-lang.org/std/macro.panic.html) macro is
 used to emit an *unrecoverable* error. When the `panic!()` macro is
 called, it triggers an immediate exit of the program. The system may also
@@ -33,8 +28,9 @@ panic!("An unrecoverable error occurred!");
 
 ## Unwrapping
 
-Some types like `Option` or `Result` have an `unwrap()` method that
-returns the contained value or *panics* if there is no value.
+Some types like [Option](#chp-option) or [Result](#chp-result) have an
+`unwrap()` method that returns the contained value or *panics* if
+there is no value.
 
 For instance, the `find()` method of `str` returns an `Option`. If we
 call `unwrap()` on it, a *panic* will be thrown if `None` is returned:

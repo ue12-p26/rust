@@ -198,29 +198,34 @@ project:
             - file: str_raw.md
             - file: utf8.md
 
-        - file: chap_types_viii_tuple_structs.md
-          children:
-            - file: reverse.md
-            - file: wrapping.md
-
     - title: Proficiency
       children:
 
-        - file: chap_randomizing.md
+        - file: chap_error_handling_i_panic_result.md
           children:
-            - file: custom_rand.md
-            - file: rand_crate.md
+            - file: panic.md
+            - file: result.md
 
-        - file: chap_tuis.md
+        - file: chap_memory_iv_lifetimes.md
           children:
-            - file: tuis_intro.md
-            - file: crossterm_crate.md
-            - file: ratatui_crate.md
+            - file: lifetimes.md
 
-        - file: chap_design_i.md
+        - file: chap_types_viii_sequences.md
           children:
-            - file: builder_pattern.md
-            - file: iter.md
+            - file: coll_intro.md
+            - file: vec_deque.md
+            - file: linked_list.md
+
+        - file: chap_types_ix_hashes.md
+          children:
+            - file: hashmap.md
+            - file: hashset.md
+
+        - file: chap_types_x_trees.md
+          children:
+            - file: btreemap.md
+            - file: btreeset.md
+            - file: binaryheap.md
 
         - file: chap_polymorphism_iv_traits.md
           children:
@@ -235,74 +240,21 @@ project:
           children:
             - file: enum_poly.md
 
-        - file: chap_attributes_macros_i.md
-          children:
-            - file: macros_intro.md
-            - file: macro_decl.md
-            - file: macro_fct.md
-            - file: macro_derive.md
-            - file: macro_attr.md
-
         - file: chap_functions_iv.md
           children:
             - file: memory_passing_value.md
             - file: closures.md
 
-        - file: chap_polymorphism_vi_generic_traits.md
-          children:
-            - file: gen_methods.md
-            - file: gen_traits.md
-
-        - file: chap_memory_iv_lifetimes.md
-          children:
-            - file: lifetimes.md
-
-        - file: chap_project_i.md
-          children:
-            - file: project.md
-            - file: project_toml.md
-            - file: fct_main.md
-
-        - file: chap_types_ix_sequences.md
-          children:
-            - file: coll_intro.md
-            - file: vec_deque.md
-            - file: linked_list.md
-
-        - file: chap_types_x_hashes.md
-          children:
-            - file: hashmap.md
-            - file: hashset.md
-
-        - file: chap_types_xi_trees.md
-          children:
-            - file: btreemap.md
-            - file: btreeset.md
-            - file: binaryheap.md
-
-        - file: chap_memory_v_collections.md
-          children:
-            - file: safe_access.md
-            - file: coll_borrow.md
-
-    - title: Expertise
-      children:
-
-        - file: chap_memory_vi_pointers.md
+        - file: chap_memory_v_pointers.md
           children:
             - file: box.md
             - file: deref.md
             - file: drop.md
 
-        - file: chap_polymorphism_vii_traits.md
+        - file: chap_polymorphism_vi_traits.md
           children:
             - file: traits_in_fields.md
             - file: boxed_trait.md
-
-        - file: chap_error_handling_i_panic_result.md
-          children:
-            - file: panic.md
-            - file: result.md
 
         - file: chap_error_handling_ii_propagation.md
           children:
@@ -321,11 +273,63 @@ project:
             - file: fs.md
             - file: file.md
 
+        - file: chap_io_iii_command_line_args.md
+          children:
+            - file: args.md
+            - file: clap.md
+
+        - file: chap_testing_i_unit.md
+          children:
+            - file: test_intro.md
+            - file: test_unit.md
+            - file: test_running.md
+
+    - title: Expertise
+      children:
+
+        - file: chap_types_xi_tuple_structs.md
+          children:
+            - file: reverse.md
+            - file: wrapping.md
+
+        - file: chap_design_i.md
+          children:
+            - file: builder_pattern.md
+            - file: iter.md
+
+        - file: chap_polymorphism_vii_generic_traits.md
+          children:
+            - file: gen_methods.md
+            - file: gen_traits.md
+
+        - file: chap_project_i.md
+          children:
+            - file: project.md
+            - file: project_toml.md
+            - file: fct_main.md
+
+        - file: chap_memory_vi_collections.md
+          children:
+            - file: safe_access.md
+            - file: coll_borrow.md
+
+        - file: chap_attributes_macros_i.md
+          children:
+            - file: macros_intro.md
+            - file: macro_decl.md
+            - file: macro_fct.md
+            - file: macro_derive.md
+            - file: macro_attr.md
+
         - file: chap_memory_vii_ref_counters.md
           children:
             - file: rc.md
             - file: refcell.md
             - file: ref_cycles.md
+
+        - file: chap_testing_ii_integration.md
+          children:
+            - file: test_integration.md
 
         - file: chap_threading_i_bases.md
           children:
@@ -334,31 +338,22 @@ project:
             - file: thread_msg.md
             - file: thread_mem.md
 
-        - file: chap_io_iii_environment.md
+        - file: chap_io_iv_environment.md
           children:
             - file: env.md
             - file: app_folders.md
             - file: tmp.md
             - file: env_vars_access.md
-            - file: args.md
-            - file: clap.md
             - file: exit.md
 
-        - file: chap_io_iv_logging.md
+        - file: chap_io_v_logging.md
           children:
             - file: logs.md
             - file: env_logger.md
 
-        - file: chap_io_v_formatters.md
+        - file: chap_io_vi_formatters.md
           children:
             - file: format_traits.md
-
-        - file: chap_testing.md
-          children:
-            - file: test_intro.md
-            - file: test_unit.md
-            - file: test_running.md
-            - file: test_integration.md
 
     - title: Mastery
       children:
@@ -398,6 +393,17 @@ project:
         - file: chap_design_ii.md
           children:
             - file: visitor_pattern.md
+
+        - file: chap_randomizing.md
+          children:
+            - file: custom_rand.md
+            - file: rand_crate.md
+
+        - file: chap_tuis.md
+          children:
+            - file: tuis_intro.md
+            - file: crossterm_crate.md
+            - file: ratatui_crate.md
 
     - title: Appendices
       children:
@@ -462,6 +468,7 @@ project:
             - file: sol_int.md
             - file: sol_mem.md
             - file: sol_option.md
+            - file: sol_result.md
             - file: sol_pointers.md
             - file: sol_struct.md
             - file: sol_str.md

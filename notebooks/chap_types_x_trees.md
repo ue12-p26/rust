@@ -1,5 +1,5 @@
 ---
-title: Memory (vi) - Smart pointers
+title: Types (x) - Trees
 ---
 
 :::{toc}

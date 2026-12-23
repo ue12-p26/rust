@@ -1,5 +1,5 @@
 ---
-title: I/O (iv) - Logging
+title: Memory (v) - Smart pointers
 ---
 
 :::{toc}

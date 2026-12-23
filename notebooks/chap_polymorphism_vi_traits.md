@@ -1,5 +1,5 @@
 ---
-title: Polymorphism (vii) - Traits
+title: Polymorphism (vi) - Traits
 ---
 
 :::{toc}

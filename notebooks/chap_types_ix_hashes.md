@@ -1,5 +1,5 @@
 ---
-title: Types (ix) - Sequences
+title: Types (ix) - Hashes
 ---
 
 :::{toc}

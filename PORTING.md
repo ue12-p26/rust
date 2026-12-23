@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   b98f1d7
-subject:  Resolve "Corrections after class 10.12.2026"
+commit:   8551dcd
+subject:  Resolve "Chapter about Result"
 date:     2026-12-11
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-thirteenth of a batch (21 commits once 2 more were found freshly
+fourteenth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-86 below. 8 more commits remain queued after
+at a time; see items 78-87 below. 7 more commits remain queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff b98f1d7..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 8551dcd..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4336,3 +4336,103 @@ and 78.
   function, three concrete `sum_2()`/`sum_3()`/`sum_5()` functions are
   now shown first, demonstrating the problem (one function per array
   size) that the generic slice-based `sum()` solves.
+
+### 87. Major chapter reshuffle ("Chapter about Result" completes the Error-handling/Result chapter, moving several chapter families between `Proficiency`/`Expertise`), from `8551dcd`
+
+`main.tex` is extensively reorganized (131 changed lines) to promote
+`Panic & Result`, `Lifetimes`, `Sequences`/`Hashes`/`Trees`, several
+`Polymorphism`/`Functions`/`Memory` chapters, `Error handling`
+(Propagation + Error trait), `File system`, and a newly-split-out
+`Command line arguments` chapter, plus `Testing - Unit testing`, from
+`Expertise`/elsewhere into `Proficiency`; and `Some generic
+tuple-structs`, `Design`, `Generic traits & methods`, `Project -
+Organization`, `Memory - Accessing collections`, `Attributes and
+Macros`, and a newly-split-out `Testing - Integration testing`
+chapter into `Expertise`. `Randomizing`/`TUIs` (previously at the
+very start of `Proficiency`) move to the very end of `Mastery`
+(just before `Appendices`). Mirrored in `myst-toc.yml` by relocating
+each chapter-stub's `- file:` entry to its new position (part and/or
+order within part) — see below for which stub files were also
+*renamed* because their family's global roman-numeral rank changed
+as a result of the reshuffle (each stub's `title:` front-matter was
+updated to match its new numeral):
+
+- `chap_memory_v_collections.md` (Accessing collections) ↔
+  `chap_memory_vi_pointers.md` (Smart pointers) swap ranks: Smart
+  pointers is now `v`, Accessing collections is now `vi` (Smart
+  pointers moved earlier, ahead of Accessing collections, in the new
+  reading order).
+- `chap_polymorphism_vi_generic_traits.md` (Generic traits & methods)
+  ↔ `chap_polymorphism_vii_traits.md` (traits_in_fields/boxed_trait)
+  swap ranks: the latter is now `vi` (it moved from `Expertise` into
+  `Proficiency`, ahead of Generic traits & methods), the former is
+  now `vii`.
+- `chap_types_viii_tuple_structs.md` (reverse/wrapping) rotates to
+  `xi` (moved from the end of `Fundamentals` to the very start of
+  `Expertise`, now read *after* Sequences/Hashes/Trees instead of
+  before them); `chap_types_ix_sequences.md` → `viii`,
+  `chap_types_x_hashes.md` → `ix`, `chap_types_xi_trees.md` → `x`
+  (each shifts down one rank to fill the gap left by tuple-structs
+  moving to the end).
+- `chap_io_iii_environment.md` → `chap_io_iv_environment.md`,
+  `chap_io_iv_logging.md` → `chap_io_v_logging.md`,
+  `chap_io_v_formatters.md` → `chap_io_vi_formatters.md` (each shifts
+  up one rank, to make room for the new `iii` slot below).
+- New chapter `chap_io_iii_command_line_args.md`: `args.md`/`clap.md`
+  are *split out* of `chap_io_iv_environment.md` (formerly
+  `chap_io_iii_environment.md`, where they were children alongside
+  `env.md`/`app_folders.md`/etc.) into their own `I/O (iii) -
+  Command line arguments` chapter, mirroring upstream's new
+  `\PrefixedChapter{I/O}{Command line arguments}`. `env.md`'s sibling
+  group keeps `app_folders.md`/`tmp.md`/`env_vars_access.md`/
+  `exit.md` only.
+- `chap_testing.md` (a single un-prefixed `\chapter{Testing}` holding
+  all 4 of `test_intro`/`test_unit`/`test_running`/`test_integration`)
+  is *split* into two newly-`PrefixedChapter`-style stubs, mirroring
+  upstream's split of the bare `\chapter{Testing}` into
+  `\PrefixedChapter{Testing}{Unit testing}` (now in `Proficiency`)
+  and `\PrefixedChapter{Testing}{Integration testing}` (now in
+  `Expertise`, right after `Memory - Ref counters and cycles`):
+  `chap_testing_i_unit.md` (`test_intro.md`/`test_unit.md`/
+  `test_running.md`) and `chap_testing_ii_integration.md`
+  (`test_integration.md` alone).
+- No numeral change needed for `Error handling` (`Panic & Result`
+  stays `i`, `Propagation` stays `ii`, `Error trait` stays `iii` —
+  only their *part* changes, from `Expertise` to `Proficiency`, not
+  their rank within the family), `Functions` (`iv`, unchanged),
+  `Design` (`i`, unchanged rank, moves part), `Project` (`i`,
+  unchanged rank, moves part), `Attributes and Macros` (unchanged,
+  moves part), `Memory - Lifetimes` (`iv`, unchanged rank, moves
+  position within `Proficiency`), `Threading`/`Memory - Ref counters`
+  (unchanged, `Testing - Integration testing` is merely inserted
+  nearby).
+- Content changes (the actual reason for the reorg — upstream's issue
+  title "Chapter about Result"): `panic.md`/`result.md`'s `:::{warning}
+  To review` boxes are removed (upstream drops `\TOREVIEW`); `panic.md`'s
+  "Unwrapping" section now links to [Option](#chp-option) and
+  [Result](#chp-result) (upstream adds `\label{chp:Option}` to
+  `option.tex`, matching the already-existing `(chp-option)=` anchor
+  in the MyST port); `result.md`'s intro paragraph is lightly reworded;
+  the "Unwrapping" section's `unwrap()` example intro is reworded
+  (no longer framed as a file-open example, since the code was
+  already just the generic `foo() -> Result` example); a new `###
+  Be careful to not confuse` section (`Option` vs `Result`, 2-bullet
+  list) is added before the existing figure; the `:::{danger} TODO /
+  Add exercise` placeholder is replaced with a real `:::{exercise}
+  Option or Result? (★☆☆☆☆)` block (`:label: option-or-result`,
+  `:enumerated: true`) and a `[see solution](#option-or-result-solution)`
+  link, per the project's existing exercise/solution convention
+  (precedent: `enum_methods.md`'s "Animal feet" exercise +
+  `sol_enum.md`'s matching `:::{solution}` block).
+- New file `notebooks/sol_result.md` (new chapter-level "Result
+  exercises" solutions page, mirroring new `sol_result.tex`): `##
+  Option or Result?` section with the `:::{solution} option-or-result`
+  block, followed by two `###`-level sub-solutions ("Option: an
+  element that is not present" / "Result: a processing failure"),
+  each with its own executable `find()`/`divide()` example. Added to
+  `chap_solutions.md`'s children in `myst-toc.yml`, between
+  `sol_option.md` and `sol_pointers.md` (matching upstream's new
+  `\subfile{sol_result}` insertion point in `main.tex`).
+- `CHANGELOG.md`'s "Complete Result chapter." entry under
+  `[Unreleased] / Changed` — no MyST-side equivalent, noted here only
+  for the historical record.
