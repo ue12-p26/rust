@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   2f7bac4
-subject:  Correct some typos and remove banners
-date:     2026-12-15
+commit:   ea22384
+subject:  Correct output of ratatui code for new ccrun
+date:     2026-12-16
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-seventeenth of a batch (21 commits once 2 more were found freshly
+eighteenth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-90 below. 4 more commits remain queued after
+at a time; see items 78-91 below. 3 more commits remain queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 2f7bac4..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff ea22384..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4658,3 +4658,34 @@ plus one more `main.tex` chapter reshuffle:
 - `common` submodule unchanged this commit (no diff). No other
   `main.tex`/`CHANGELOG.md`/version changes in this commit (it only
   bumps content, not `CourseVersion`).
+
+### 91. No-op for the MyST port: `ea22384` only touches cells that were never ported (live execution disabled for `ratatui_crate.md`, item 77)
+
+This commit (itself a squash of two upstream commits, "Use viewport
+for TUI to get smaller output" + "Resize all ratatui outputs") only
+touches `ratatui_crate.tex`'s four `\begin{minted}[stop,nocode]{rust}`
+cells — upstream's own `ccrun` mechanism for capturing a single
+static screenshot of the rendered TUI frame for inclusion in the
+LaTeX/PDF output (`[stop]` = end of the `ccrun` command chain,
+`[nocode]` = don't display this cell's source, only its captured
+effect). These cells switch from the old `ratatui::run(|terminal| {
+terminal.draw(draw); })` (which spins up `ratatui`'s full
+interactive run loop) to a one-shot, fixed-size-viewport sequence
+(`ratatui::init_with_options(...)` + `terminal.draw(draw)` +
+`ratatui::restore()`), to get a smaller, deterministic screenshot.
+Verified in `notebooks/ratatui_crate.md`: **none of these
+`[stop,nocode]` screenshot-capture cells were ever ported** — when
+live execution was disabled entirely for this page (item 77, due to
+genuine `evcxr`/Jupyter hangs, see
+[[project-evcxr-clear-dep-race]]), there was nothing left to capture
+a screenshot *of*, so these cells were dropped rather than ported as
+`skip-execution`. No action needed.
+
+Noted for a future session, if `ratatui_crate.md`'s live execution
+is ever revisited: this fixed-viewport, one-shot `draw()` pattern
+(bounded, no event loop, no blocking stdin read) is a plausible
+candidate for a more `evcxr`-friendly TUI example than the full
+interactive `ratatui::run()` loop that caused problems originally —
+though it would not by itself fix the separate, independently-
+confirmed `:dep`-reliability bug for heavy crates (also documented in
+[[project-evcxr-clear-dep-race]]), which was the other root cause.
