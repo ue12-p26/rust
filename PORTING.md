@@ -64,20 +64,18 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   c8bb26b
-subject:  Move hands-on sessions to separate book
-date:     2026-12-21
+commit:   df53e57
+subject:  Update sub-module
+date:     2026-12-23
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the
-twentieth of a batch (21 commits once 2 more were found freshly
-queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-93 below. 1 more commit remains queued after
-this one — the MyST port is **not** fully caught up to
-`origin/main` yet.
+This completes the 21-commit batch begun from ff540f0e (2026-11-27);
+see items 74-94 below. The MyST port is now **fully caught up** to
+`origin/main` as of 2026-12-23 (`git -C upstream-tex log --oneline
+myst..origin/main` returns empty).
 
-When resuming, fetch upstream and use
-`git -C <repo> diff c8bb26b..<new-ref> -- <foo>.tex` per file to identify
+When resuming in a future session, fetch upstream and use
+`git -C <repo> diff df53e57..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4797,3 +4795,16 @@ unrelated `alias.sty`/`course.sty` macro additions (Zsh link, tikz
 loading, AI links, env modules links) that aren't yet referenced by
 any `.tex` file in this commit — build-tooling only, no MyST-side
 action needed.
+
+### 94. No-op for the MyST port: pure `common` submodule bump, from `df53e57`
+
+Last commit of this 21-commit batch. `df53e57` itself only bumps the
+`common` submodule (`1309852`→`7e8bf38`, two more `alias.sty`/
+`text.sty` macro additions — "Add HTML link", "Add aliases" — neither
+referenced by any `rust-class.git` `.tex` file yet). No `main.tex` or
+other content change. No MyST-side action needed; `common`'s `myst`
+branch bumped to match.
+
+This completes the batch: `git -C upstream-tex log --oneline
+myst..origin/main` returns empty, confirming the MyST port is fully
+caught up to upstream as of 2026-12-23.
