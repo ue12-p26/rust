@@ -64,18 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   f90ac35
-subject:  Resolve "TUI libraries"
-date:     2026-12-05
+commit:   f740c18
+subject:  Bump version
+date:     2026-12-07
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the fourth of a
-batch of 19 queued upstream commits being ported one at a time; see
-items 74-77 below. 15 more commits remain queued after this one — the
+Previously caught up to ff540f0e (2026-11-27). This is the fifth of a
+batch (now 21 commits once 2 more were found freshly queued upstream
+on 2026-12-23) of upstream commits being ported one at a time; see
+item 78 below. 16 more commits remain queued after this one — the
 MyST port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff f90ac35..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff f740c18..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4104,3 +4105,10 @@ time pressure (17+ queued commits) and that the root cause is again in
 converted every remaining live cell on this page to
 `skip-execution`/`disabled` as well, rather than continuing to
 re-diagnose.
+
+### 78. `CourseVersion` 1.5.2 → 1.6.0, from `f740c18`
+
+Pure version-bump commit (`CHANGELOG.md` + `main.tex`'s
+`\CourseVersion`), no `.tex` content change. No MyST-side equivalent
+(the port has never tracked this value), noted here only for the
+historical record — same pattern as item 70.
