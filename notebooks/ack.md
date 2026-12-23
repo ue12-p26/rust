@@ -7,8 +7,6 @@
 
 * - For
   - To
-* - Hands-on sessions ideas
-  - Sébastien Boisgérault.
 * - Proof reading
   - Thierry Parmentelat.
 * - Alpha testing

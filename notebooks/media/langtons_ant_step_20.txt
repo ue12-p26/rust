@@ -1,6 +1,0 @@
-Step 20
-3,0,DOWN
- XX 
-X  X
- X X
-    

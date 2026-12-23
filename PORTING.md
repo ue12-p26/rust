@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   0eac439
-subject:  Add fails tags
-date:     2026-12-16
+commit:   c8bb26b
+subject:  Move hands-on sessions to separate book
+date:     2026-12-21
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-nineteenth of a batch (21 commits once 2 more were found freshly
+twentieth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-92 below. 2 more commits remain queued after
+at a time; see items 78-93 below. 1 more commit remains queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 0eac439..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff c8bb26b..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4763,3 +4763,37 @@ bundled in the same upstream commit:
 - `common` submodule bumped `f2a8945`→`f7c2240` ("Add FAILS tag",
   build-tooling only, no content impact). No `main.tex`/
   `CHANGELOG.md`/version changes in this commit.
+
+### 93. "Hands-on sessions" chapter removed entirely (44 pages + `expect.md` + associated media), `ack.md` credit line dropped, from `c8bb26b`
+
+Upstream removes the whole `\chapter{Hands-on sessions}` block from
+`main.tex` (`\subfile{expect}` + 44 `\subfile{handson_*}` lines) and
+deletes `expect.tex` outright, moving this content to a *separate*
+book/repository ("Move hands-on sessions to separate book"); the
+individual `handson_*.tex` source files themselves aren't deleted in
+this specific upstream commit (presumably staged for a follow-up
+move), but are no longer referenced by `main.tex` at all — confirmed
+there is no later commit in the remaining queue (`df53e57`, a pure
+submodule bump) that changes this. **Checked with the user given the
+scope** (removing dozens of files is a real content-scope decision,
+not a mechanical edit) — confirmed to mirror the removal now rather
+than wait for upstream to actually delete the `.tex` files.
+
+Removed from the MyST port (`git rm`): `chap_handson.md`, `expect.md`,
+all 44 `handson_*.md` pages, and the chapter's entry in
+`myst-toc.yml`'s `Appendices` part (previously the first chapter
+there, right before `chap_solutions.md`). Also removed 37 media
+assets under `notebooks/media/` that were exclusively referenced by
+these pages (`asteroids.anim.gif`, `game_of_life_*`, etc. — verified
+via a grep sweep that none of these filenames are referenced by any
+other `.md` page before deleting). `ack.md`'s "Hands-on sessions
+ideas → Sébastien Boisgérault" acknowledgment row is dropped
+(mirrors `ack.tex`'s matching removal).
+
+`common` submodule bumped `f7c2240`→`1309852`, which includes its own
+"Move hands-on sessions" / "Move images and data files to hands-on
+book" commits (consistent with the same reorganization) plus several
+unrelated `alias.sty`/`course.sty` macro additions (Zsh link, tikz
+loading, AI links, env modules links) that aren't yet referenced by
+any `.tex` file in this commit — build-tooling only, no MyST-side
+action needed.
