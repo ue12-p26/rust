@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   59e34b1
-subject:  Resolve "Correction after class 07.12.2026"
+commit:   403d0ec
+subject:  Bump version
 date:     2026-12-08
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the tenth of
-a batch (21 commits once 2 more were found freshly queued upstream on
-2026-12-23) of upstream commits being ported one at a time; see items
-78-83 below. 11 more commits remain queued after this one — the MyST
-port is **not** fully caught up to `origin/main` yet.
+Previously caught up to ff540f0e (2026-11-27). This is the eleventh
+of a batch (21 commits once 2 more were found freshly queued upstream
+on 2026-12-23) of upstream commits being ported one at a time; see
+items 78-84 below. 10 more commits remain queued after this one — the
+MyST port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 59e34b1..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 403d0ec..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4206,3 +4206,11 @@ after the `enum Measure` definition (ported as `:tags: [remove-cell]`
 `slices.md`: the "Array slices can be taken from `Vec` objects too"
 paragraph + example is removed entirely (redundant with the
 surrounding array-slice examples).
+
+### 84. `CourseVersion` 1.6.0 → 1.6.1, from `403d0ec`
+
+Pure version-bump commit (`CHANGELOG.md` + `main.tex`'s
+`\CourseVersion`), no `.tex` content change — its changelog entries
+correspond to items 79-83 already ported. No MyST-side equivalent,
+noted here only for the historical record — same pattern as items 70
+and 78.
