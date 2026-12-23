@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   ea22384
-subject:  Correct output of ratatui code for new ccrun
+commit:   0eac439
+subject:  Add fails tags
 date:     2026-12-16
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-eighteenth of a batch (21 commits once 2 more were found freshly
+nineteenth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-91 below. 3 more commits remain queued after
+at a time; see items 78-92 below. 2 more commits remain queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff ea22384..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 0eac439..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4689,3 +4689,77 @@ interactive `ratatui::run()` loop that caused problems originally —
 though it would not by itself fix the separate, independently-
 confirmed `:dep`-reliability bug for heavy crates (also documented in
 [[project-evcxr-clear-dep-race]]), which was the other root cause.
+
+### 92. New `[fails]` upstream tag retrofitted onto ~25 previously-untagged compile-error/panic cells, from `0eac439`
+
+Upstream introduces a new, explicit `[fails]` minted option (new
+`common` submodule commit "Add FAILS tag") and retrofits it onto
+every pre-existing cell across the course that was *already*
+expected to fail at compile-time or runtime, but had previously been
+left untagged. **Checked every one of the ~25 touched files
+individually against the current MyST port**: the overwhelming
+majority (`array.md`, `borrowing.md` ×2, `closures.md`, `coll_borrow.md`,
+`fct_def.md` ×2, `gen_struct.md`, `lifetimes.md`, `modkwd.md`,
+`option.md` ×2, `panic.md` ×3, `result.md` ×2, `safe_access.md`,
+`trait_comptime_poly.md`'s `make_animal`, `utf8.md`, `var_immut.md`,
+`var_scope.md`, `vec.md`, `if.md`, `match_int.md`, `moving.md`)
+**already correctly used `:tags: [raises-exception]`** (or, for
+`gen_struct.md`'s `num_traits`-dependent example, `:tags:
+[skip-execution]`/`:class: disabled`, since the crate isn't
+available) — no change needed there, confirming this port's existing
+tagging judgment already matched what upstream has now made
+explicit. `memory.md`'s stack-overflow example keeps its deliberate
+non-executed plain-fenced treatment (not retroactively "fixed" to
+`raises-exception`): a stack overflow is a hard process crash, not a
+catchable panic, and upstream's `[fails]` tag presumably relies on
+process-level sandboxing in `ccrun` that this `evcxr`-based pipeline
+does not have — executing it would risk crashing the shared kernel
+process, exactly the concern noted at this cell's original porting.
+
+Two genuine content gaps *were* found and fixed:
+
+- `iter.md`'s "`v` is moved and thus no more accessible after the for
+  loop" example was missing both the tag *and* the actual
+  use-after-move statement (`v` was never referenced again after the
+  loop, so the example didn't actually fail) — fixed by adding the
+  trailing `v` line and `:tags: [raises-exception]`, matching
+  `iter.tex`'s own trailing `v` line that this port had dropped.
+- `thread_module.md`'s "wait for the thread to finish" cell
+  (`handle.join().unwrap().expect("Thread failure")`) was missing
+  `:tags: [raises-exception]` (had only `:class: seq-stop badges
+  border`) even though the example is designed to panic — fixed by
+  adding the tag alongside the existing class.
+
+Two more content fixes, unrelated to the `[fails]` tag itself but
+bundled in the same upstream commit:
+
+- `trait_comptime_poly.md`: typo fix, "We can implement the trait
+  both structures" → "We can implement the trait for both
+  structures".
+- `trait_runtime_poly.md`: intro sentence updated ("the `Rectangle`
+  structure and its implementation" → "the `Rectangle` and `Circle`
+  structures and their implementations") and a new "We define the
+  two following objects:" lead-in sentence added before the
+  `rect`/`circ` cell — **the underlying `Circle` struct and
+  `rect`/`circ` definitions this diff appears to introduce were
+  already present in this port** (presumably added proactively by
+  the original porter after noticing `circ` was referenced later in
+  the page without being defined in the raw `.tex` at the time — this
+  independently anticipated upstream's own fix), so only the prose
+  wording needed catching up.
+- `wrapping.tex`'s `Saturating(250u8) + Wrapping(10u8)` → `+
+  Saturating(10u8)` type-mismatch bug fix: **already correct** in
+  `wrapping.md` (same situation — already independently fixed in this
+  port).
+- `int_overflow.tex`'s `\RunLastCode` macro expansion (now spelled
+  out explicitly as a `[fails,nocode]` cell repeating `fn foo`+call):
+  **already correctly expanded** in `int_overflow.md` (the macro's
+  intent — re-run the previously-defined `foo(0xff00, 0x0100)` to
+  show it panics at runtime — was already captured as an explicit,
+  single `:tags: [raises-exception]` cell).
+- `sol_env.tex`'s `[start,notag]`/`[cont,notag]`/`[stop,notag]`
+  additions: no MyST-side effect (confirmed in items 87/88/89:
+  `notag` does not change this port's cell-class mapping).
+- `common` submodule bumped `f2a8945`→`f7c2240` ("Add FAILS tag",
+  build-tooling only, no content impact). No `main.tex`/
+  `CHANGELOG.md`/version changes in this commit.

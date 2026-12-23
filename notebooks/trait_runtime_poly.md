@@ -19,7 +19,8 @@ views of an object. Each view restricts the actions we can make with
 the object, letting us access only a *subset* of its methods.
 
 To illustrate *polymorphism*, let us redefine our `Surface` trait, the
-`Rectangle` structure and its implementation of the trait:
+`Rectangle` and `Circle` structures and their implementations of the
+trait:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -55,6 +56,8 @@ impl Surface for Circle {
   }
 }
 ```
+
+We define the two following objects:
 
 ```{code-cell} rust
 :class: seq-cont badges border

@@ -40,10 +40,13 @@ Explain that the `for` loop calls `into_iter()` on the object.
 :::
 
 ```{code-cell} rust
+:tags: [raises-exception]
+
 let v = vec![1, 2, 3];
 for e in v {
   print!("{e}, ");
 }
+v
 ```
 
 The same can be done by obtaining an iterator explicitly using the

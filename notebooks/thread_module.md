@@ -186,6 +186,7 @@ let handle = std::thread::spawn(|| -> Result<std::fs::File, ThreadErr> {
 We wait for the thread to finish and return the `File` object:
 
 ```{code-cell} rust
+:tags: [raises-exception]
 :class: seq-stop badges border
 
 let file = handle.join().unwrap().expect("Thread failure");

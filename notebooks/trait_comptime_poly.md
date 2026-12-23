@@ -256,7 +256,7 @@ trait Animal {
 }
 ```
 
-We can implement the trait both structures:
+We can implement the trait for both structures:
 
 ```{code-cell} rust
 :class: seq-cont badges border
