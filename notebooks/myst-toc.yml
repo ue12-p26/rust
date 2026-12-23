@@ -211,6 +211,12 @@ project:
             - file: custom_rand.md
             - file: rand_crate.md
 
+        - file: chap_tuis.md
+          children:
+            - file: tuis_intro.md
+            - file: crossterm_crate.md
+            - file: ratatui_crate.md
+
         - file: chap_design_i.md
           children:
             - file: builder_pattern.md

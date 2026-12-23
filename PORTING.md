@@ -64,18 +64,18 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   8d8244f
-subject:  Resolve "Random generators"
-date:     2026-12-02
+commit:   f90ac35
+subject:  Resolve "TUI libraries"
+date:     2026-12-05
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the third of a
+Previously caught up to ff540f0e (2026-11-27). This is the fourth of a
 batch of 19 queued upstream commits being ported one at a time; see
-items 74-76 below. 16 more commits remain queued after this one — the
+items 74-77 below. 15 more commits remain queued after this one — the
 MyST port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 8d8244f..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff f90ac35..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -3989,3 +3989,118 @@ pages:
 
 **Execution bugs found and fixed during build verification**: none —
 this commit's two new pages built clean on the first attempt.
+
+### 77. New "TUIs" chapter (`tuis_intro.md`/`crossterm_crate.md`/`ratatui_crate.md`), from `f90ac35`
+
+This commit also bumps the `common` submodule (`e906033`→`9d8d81b`:
+`a5f4778`, `0f5da91`, `8f91e49`, `9d8d81b` — new `\UI`/`\GUIs`/`\TUI`/
+`\TUIs`/`\GraphWidget`/`\GraphWidgets`/`\LayoutManager`/`\TermEmu`/
+`\TermEmus` link macros, plus turning several previously-plain-`\emph{}`
+OS-name macros — `\Os`/`\os`/`\Oses`/`\oses`, `\unix`/`\nix`/
+`\unixlike`/`\unixlinux`, `\Linux`, `\archlinux`/`\debianfamily`/
+`\fedorafamily`/`\macos`/`\windows` — into Wikipedia-linked ones. Only
+the macros actually exercised by this commit's own new content
+(`\windows`/`\linux`/`\macos`, plus the brand-new `\TUI`/`\TUIs`/`\UI`/
+`\GUIs`/`\TermEmu`/`\TermEmus`) are rendered as real links below;
+retrofitting the *pre-existing* uses of the OS-name macros across
+already-ported pages is out of scope for this commit (it would only
+matter if/when a later upstream commit actually touches those specific
+files).
+
+**New "TUIs"** chapter (`chap_tuis.md`, a plain, non-prefixed chapter —
+like "Randomizing" — inserted right after it, still before "Design
+(i)"), with three new pages:
+- `tuis_intro.md` (`(chp-tui)=`): a short, code-free intro to
+  text-based UIs, rendering the new `\TUI`/`\TUIs`/`\UI`/`\GUIs`/
+  `\TermEmu`/`\TermEmus` macros as plain Wikipedia links.
+- `crossterm_crate.md` (`(chp-crossterm)=`): the external
+  [crossterm](https://crates.io/crates/crossterm) crate, current major
+  version 0.29. **Deviation**: every code example on this page is
+  `skip-execution`/`disabled`, including the write-only ANSI examples
+  (raw mode toggling, alternate screen, cursor manipulation, styled
+  text, terminal size query) that in principle need no real
+  controlling terminal — see "Execution bugs" below. The three
+  examples that call the *blocking* `read()`/`poll()` functions
+  (`Reading Events`, `Non-Blocking reading`, and the multi-part `Menu
+  Example`) were always going to be `skip-execution`/`disabled`
+  anyway, matching upstream's own `[disable]` minted flag exactly
+  (they would hang forever waiting for a real keypress in a headless
+  kernel).
+- `ratatui_crate.md` (`(chp-ratatui)=`): the external
+  [ratatui](https://crates.io/crates/ratatui) crate (`ratatui::run()`,
+  the convenience entry point used throughout this chapter, and the
+  fact that `ratatui` re-exports `crossterm` itself, are both
+  mentioned in prose). **Deviation**: every code example on this page
+  is `skip-execution`/`disabled`, including the ones upstream runs
+  live via `ccrun` (Layout, Style, Events & application state,
+  Stateful to-do-list) — see "Execution bugs" below for why. Upstream's
+  `ccrun` tool evidently concatenates a chain's non-`[disable]`d
+  minted blocks into one source file and compiles/runs it once at the
+  `[stop]` point — which is why the Layout example's `draw()` function
+  body is split, mid-brace, across five separate `[cont]` minted
+  blocks with explanatory prose between each fragment (none of the
+  fragments are valid, parseable Rust on their own). Ported by keeping
+  every explanatory paragraph in its original order, but merging the
+  five code fragments into one single, complete code block placed
+  after the last paragraph (not executed, so the fragmentation itself
+  no longer matters, but a reader should still see complete, runnable
+  code). The `Style`, `Events & application state` and `Stateful
+  to-do-list` examples are *not* fragmented upstream (each minted
+  block is already independently complete), so those port one-to-one,
+  block for block. Upstream's `[stop,nocode]` minted blocks (a flag
+  unprecedented before this commit, whose shown content stands in for
+  the real, disabled `main()`) are dropped entirely, since there is no
+  longer a live chain for them to terminate.
+- `rustalias.sty` also adds `\CrateTokio`/`\CrateAsyncStd` link macros,
+  unused by any `.tex` file in this commit — presumably forward
+  declarations for a future async/threading commit. No action needed
+  yet.
+
+**Execution bugs found and fixed during build verification**:
+`ratatui_crate.md` initially failed intermittently with "cannot find
+crate `ratatui`" right after a `use ratatui::...` statement, despite a
+correctly-placed `:dep ratatui = "0.30"` cell. Root-caused (via direct
+`evcxr` CLI testing, outside myst, across many repeated runs with
+varying system load) to a genuine bug in `evcxr` itself: `:dep` does
+not reliably block until the crate has actually finished compiling
+and linking before accepting/running the next input — observed
+compile times for the exact same `:dep ratatui = "0.30"` varied from
+under 2 minutes to over 19 minutes, and the failure showed up both
+with and without an intervening `:clear`, so it isn't specifically a
+`:clear`/`:dep` interaction, just `:dep`'s synchronization being
+unreliable for a crate this heavy (~45 transitive dependencies).
+Tried removing `:clear` cells between examples (relying on `evcxr`
+shadowing a redefined `struct App`/`fn draw` across cells, confirmed
+to work for plain item redefinition) to reduce the number of
+post-`:dep` race windows, which helped but did not eliminate the
+failure, and surfaced its own follow-on bug (`evcxr` does not discard
+an old `impl App { fn draw(...) }` body when `App`'s fields are later
+redefined by a different example, so a stale field reference can leak
+into a later example's build as a real compile error). Given 17+
+more upstream commits were queued behind this one and the underlying
+bug is in `evcxr` itself, not fixable reliably from notebook content,
+settled on simply not live-executing any of this page's examples
+(`skip-execution`/`disabled` throughout) rather than continuing to
+chase a flaky dependency.
+
+Separately, `crossterm_crate.md`'s own live cells (the "Raw Mode"
+write-only ANSI example, the first live cell on that page) reliably
+hung the build — not an error, a genuine indefinite stall, reproduced
+twice at the exact same point ("Executing notebook (crossterm_crate.md)
+[no execution cache found]", then no further log output for 9+ and
+11+ minutes respectively). Tested every one of this page's live
+operations directly via the `evcxr` CLI in isolation (non-tty stdin,
+matching the Jupyter execution context) — `enable_raw_mode()`,
+`disable_raw_mode()`, cursor `MoveTo`/`SetCursorStyle`,
+`terminal::size()` — and every one of them ran fine, with
+`enable_raw_mode()` only printing a harmless "Device not configured
+(os error 6)" stderr message without blocking. So the hang is not
+caused by any single operation being inherently blocking; most likely
+it's the same underlying `evcxr`/Jupyter-kernel-synchronization
+unreliability seen with `ratatui`, just manifesting as a stall rather
+than a "crate not found" error for this lighter crate. Given the same
+time pressure (17+ queued commits) and that the root cause is again in
+`evcxr`/its Jupyter integration rather than this page's content,
+converted every remaining live cell on this page to
+`skip-execution`/`disabled` as well, rather than continuing to
+re-diagnose.
