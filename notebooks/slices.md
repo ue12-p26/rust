@@ -79,13 +79,6 @@ println!("Slice [..2]:  {:?}", &a[..2]);
 println!("Slice [..]:   {:?}", &a[..]);
 ```
 
-Array slices can be taken from `Vec` objects too:
-
-```{code-cell} rust
-let v = vec![-33i8, 5, -14, 10, 55];
-println!("Slice [1..3]: {:?}", &v[1..3]);
-```
-
 ## Using array slices in functions
 
 Let us suppose we would like to run the same process on various arrays

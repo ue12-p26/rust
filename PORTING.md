@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   b1b2160
-subject:  Found another example for if let ref
-date:     2026-12-07
+commit:   59e34b1
+subject:  Resolve "Correction after class 07.12.2026"
+date:     2026-12-08
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the ninth of
+Previously caught up to ff540f0e (2026-11-27). This is the tenth of
 a batch (21 commits once 2 more were found freshly queued upstream on
 2026-12-23) of upstream commits being ported one at a time; see items
-78-82 below. 12 more commits remain queued after this one — the MyST
+78-83 below. 11 more commits remain queued after this one — the MyST
 port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff b1b2160..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 59e34b1..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4194,3 +4194,15 @@ specific language to the more general `if let MyVariant(v) = x`
 phrasing. "Mutable reference" is similarly reworked to mutate a
 `Measure::Value(Point)` in place (`p.x += 2.0; p.y -= 3.0;`) instead
 of a bare `Option<i32>`.
+
+### 83. Minor corrections to `ref.md`/`slices.md`, from `59e34b1`
+
+`ref.md`: a hidden, executed `Measure::Nil` cell is inserted right
+after the `enum Measure` definition (ported as `:tags: [remove-cell]`
++ `:class: seq-cont badges border`, matching upstream's
+`[cont,hide]` — likely to silence an "unused variant" lint, since
+`Nil` is otherwise never constructed in this example).
+
+`slices.md`: the "Array slices can be taken from `Vec` objects too"
+paragraph + example is removed entirely (redundant with the
+surrounding array-slice examples).

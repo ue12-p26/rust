@@ -68,6 +68,13 @@ enum Measure {
 }
 ```
 
+```{code-cell} rust
+:tags: [remove-cell]
+:class: seq-cont badges border
+
+Measure::Nil
+```
+
 If we define the following value:
 
 ```{code-cell} rust
