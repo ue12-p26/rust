@@ -11,40 +11,6 @@ kernelspec:
 
 # Generic exercises
 
-## Generic enum
-
-:::{solution} gen-enum
-:label: gen-enum-solution
-:::
-
-To accept a different type for grey, we use two parameters `G` and `C`:
-
-```{code-cell} rust
-:tags: [remove-cell]
-
-:clear
-```
-
-```{code-cell} rust
-:class: seq-start badges border
-
-#[derive(Debug)]
-enum Color<C, G> {
-  Grey(G),
-  Rgb(C, C, C),
-}
-```
-
-We can then test this enum on a grey level and an RGB color:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let c1 = Color::<u8, u16>::Grey(0xa0b4);
-let c2 = Color::<u8, u16>::Rgb(0x60, 0x70, 0x80);
-(c1, c2)
-```
-
 ## Integer wrapper
 
 :::{solution} int-wrapper

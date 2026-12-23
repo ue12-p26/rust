@@ -100,8 +100,52 @@ RustRover IDE is also available for macOS:
 
 ## Windows
 
-To install `rustup` on Windows, we need first to install Visual Studio
-in order to get the binary *linker*.
+To install `rustup` on Windows, two options are available:
+
+- Direct native installation onto Windows using package managers like
+  Chocolatey or Scoop.
+- The *Windows Subsystem for Linux*
+  ([WSL](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux)),
+  which installs a Linux onto Windows.
+
+### WSL
+
+The WSL, *Windows Subsystem for Linux*, is a *real* Linux system
+installed inside Windows.
+
+#### To install and set up the WSL
+
+Follow the
+[How to install Linux on Windows with WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+instructions. There are several choices available of Linux
+distributions: Ubuntu (default), Debian, Kali, Fedora, Arch Linux,
+openSUSE, ...
+
+The minimal required steps are:
+
+1. Open a PowerShell terminal as an *administrator*.
+2. Run `wsl --install`. This will install the *default* distribution,
+   an Ubuntu.
+3. Close the PowerShell terminal.
+4. Use the *Start* menu to find the installed WSL distribution and
+   *run* it.
+5. WSL will ask for a *user name* (*NO SPACE* character) and a
+   *password*. The created account will be an *administrator* account
+   with *sudo* rights. This will allow to *install any package* on the
+   WSL system.
+6. Follow the
+   [Set up a WSL development environment](https://learn.microsoft.com/en-us/windows/wsl/setup/environment#set-up-your-linux-username-and-password)
+   instructions for setting up a *full development environment*,
+   including how to configure VS Code with WSL.
+7. Once logged in as the configured user run the command `sudo apt
+   install -y git gcc rustup` to install the necessary tools.
+8. Jump to [Rustup usage](#chp-rustup-usage) to configure Rust using
+   `rustup`.
+
+### Native install
+
+In this solution, we need first to install Visual Studio in order to
+get the binary *linker*.
 To do that we install the
 [Visual Studio Build Tools for C++](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
 When asking to choose, we select *C++ Desktop Development*.
@@ -110,9 +154,9 @@ Now that the linker is installed, we need to install a package
 manager. We may use one of two package managers: either
 [Chocolatey](https://chocolatey.org/) or [Scoop](https://scoop.sh/).
 
-For Chocolatey:
+#### Instructions for Chocolatey
 
-1. To install Chocolatey, we follow the instructions on
+1. Install Chocolatey by following the instructions on
    [Installing Chocolatey](https://chocolatey.org/install).
 2. Note that we have to run the commands inside a
    [PowerShell](https://learn.microsoft.com/en-us/powershell/) as
@@ -121,14 +165,15 @@ For Chocolatey:
    inside the PowerShell instance.
 4. Close the PowerShell instance.
 
-Here are the instructions for Scoop, if Chocolatey was not chosen:
+#### Instructions for Scoop
 
-1. To install Scoop, we follow the instructions on
+1. Install Scoop by following the instructions on
    [Scoop A command-line installer for Windows](https://scoop.sh/).
 2. Once Scoop is installed, run `scoop install rustup`.
 
-Once `rustup` is installed, open a normal user PowerShell and run the
-following commands to check the `rustup` installation:
+#### Check rustup install
+
+Open a *normal user* PowerShell and run the following commands:
 
 ```{code-cell} bash
 :class: dark-background full-color-output
@@ -139,7 +184,7 @@ cargo build
 cargo run
 ```
 
-We may also install VS Code IDE:
+#### VS Code IDE install instructions
 
 1. Install VS Code using the *Microsoft Store* package manager or by
    following instructions on
@@ -155,7 +200,7 @@ We may also install VS Code IDE:
    [C/C++](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
    extension for debugging.
 
-RustRover IDE is also available for Windows:
+#### RustRover IDE install instructions
 
 1. Restart Windows, if it has not already been done.
 2. Install RustRover by the *Microsoft Store* package manager or by

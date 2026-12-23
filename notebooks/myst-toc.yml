@@ -157,7 +157,6 @@ project:
 
         - file: chap_functions_iii_getters_setters.md
           children:
-            - file: encapsulation.md
             - file: getter_methods.md
             - file: setter_methods.md
             - file: builder_setters.md

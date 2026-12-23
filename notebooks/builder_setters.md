@@ -24,8 +24,8 @@ the call to the constructor `new()`. Each *builder setter* method:
 - Modifies it.
 - Returns it.
 
-As an example, let us write a `struct` representing the weight of a a
-car, with its empty weight and the current volume of petrol:
+As an example, let us write a `struct` representing the mass of a a
+car, with its empty mass and the current volume of petrol:
 
 ```{code-cell} rust
 :tags: [remove-cell]
@@ -37,22 +37,22 @@ car, with its empty weight and the current volume of petrol:
 :class: seq-start badges border
 
 struct Car {
-  weight: f32, /* Empty weight in kg */
+  mass: f32, /* Empty mass in kg */
   petrol_vol: f32, /* Volume of petrol inside the tank in L */
   oil_vol: f32, /* Oil volume in L */
 }
 ```
 
-The constructor accepts only the empty weight, the volumes of oil and
+The constructor accepts only the empty mass, the volumes of oil and
 petrol being set to a default value of 0L:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
 impl Car {
-  fn new(weight: f32) -> Self {
+  fn new(mass: f32) -> Self {
     Self {
-      weight,
+      mass,
       petrol_vol: 0.0,
       oil_vol: 0.0,
     }
@@ -86,7 +86,7 @@ oil in one expression:
 :class: seq-stop badges border
 
 let car = Car::new(800.0).with_petrol(60.0).with_oil(1.5);
-(car.weight, car.petrol_vol, car.oil_vol)
+(car.mass, car.petrol_vol, car.oil_vol)
 ```
 
 :::{exercise} Terminal (★☆☆☆☆)

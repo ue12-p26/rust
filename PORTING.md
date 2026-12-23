@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   403d0ec
-subject:  Bump version
-date:     2026-12-08
+commit:   a6685df
+subject:  Resolve "Corrections after class 08.12.2026"
+date:     2026-12-10
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the eleventh
+Previously caught up to ff540f0e (2026-11-27). This is the twelfth
 of a batch (21 commits once 2 more were found freshly queued upstream
 on 2026-12-23) of upstream commits being ported one at a time; see
-items 78-84 below. 10 more commits remain queued after this one — the
+items 78-85 below. 9 more commits remain queued after this one — the
 MyST port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 403d0ec..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff a6685df..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4214,3 +4214,48 @@ Pure version-bump commit (`CHANGELOG.md` + `main.tex`'s
 correspond to items 79-83 already ported. No MyST-side equivalent,
 noted here only for the historical record — same pattern as items 70
 and 78.
+
+### 85. `weight`→`mass` rename in setter/builder examples, `encapsulation.md` dropped, `gen_enum.md`/`sol_gen.md` exercise removed, `env_install.md` gains a Windows "WSL" install path, `CourseVersion` 1.6.1 → 1.6.2, from `a6685df`
+
+- `setter_methods.md`/`builder_setters.md`: the example `Car` struct's
+  `weight` field (and the `new()` parameter deriving it) is renamed
+  `mass` throughout, including prose and the final printed tuples
+  (`(car.weight, ...)` → `(car.mass, ...)`). Purely cosmetic, no
+  structural change.
+- **`encapsulation.md` removed** (and dropped from
+  `chap_functions_iii_getters_setters.md`'s children in
+  `myst-toc.yml`). Upstream deletes the never-referenced
+  `encapsulation.tex` it had added in item 74 (confirmed via `git log
+  --follow`: created in `ff540f0`, never `\subfile`'d from `main.tex`
+  at any point since). The `common` submodule bump in this same
+  commit (`0f52e08` → `d276369`) adds a much richer
+  `common/texts/encapsulation.tex` (with ASCII-art diagrams of a
+  `Rect`/`Point` swap) — but it too is not referenced by any
+  `rust-class` `.tex` file yet, so no action needed there either
+  (same "forward declaration" pattern as item 77's `\CrateTokio`/
+  `\CrateAsyncStd`). The short "Encapsulation" page's content is by
+  now superseded anyway by the richer "Visibility & privacy" box +
+  "Encapsulation" subsection added to `getter_methods.md` in item 80.
+- `gen_enum.md`: intro paragraph reworded, and the two `\cod{::<>}`/
+  `\cod{T}`-inference explanations are promoted from plain prose into
+  `### The turbofish operator` / `### We may omit the *turbofish*
+  operator` subsections (`\paragraph{}` → heading, per item 8's
+  convention). The "Using two parameters in a generic" exercise is
+  removed entirely, along with its solution in `sol_gen.md` (the
+  `## Generic enum` section there, including its runnable example).
+- `env_install.md`'s `## Windows` section is restructured: a new intro
+  names two install paths (native vs. WSL), then a new `### WSL`
+  subsection is added with full step-by-step instructions (links to
+  Microsoft's WSL install/setup docs, ported as plain markdown links
+  since this project doesn't retrofit the `\Ubuntu`/`\Debian`/etc.
+  Wikipedia-link macros added by this commit's `common` bump onto
+  already-plain OS-name text, consistent with item 77's "out of scope
+  to retrofit" note), and the pre-existing content becomes `### Native
+  install`. Several inline paragraph breaks inside "Native install"
+  are promoted to `#### Instructions for Chocolatey` / `#### Instructions
+  for Scoop` / `#### Check rustup install` / `#### VS Code IDE install
+  instructions` / `#### RustRover IDE install instructions` headings
+  (`\paragraph{}` one level below `\subsubsection`, per item 8/73's
+  convention).
+- `CourseVersion` bumps `1.6.1` → `1.6.2` in the same commit — no
+  MyST-side equivalent, noted here only for the historical record.
