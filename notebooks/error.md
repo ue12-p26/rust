@@ -11,11 +11,6 @@ kernelspec:
 
 # Error trait
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The [Error](https://doc.rust-lang.org/std/error/trait.Error.html) trait
 is used by the *standard library* and most crates for their error types.
 

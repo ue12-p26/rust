@@ -231,10 +231,7 @@ project:
           children:
             - file: runtime_poly.md
             - file: trait_runtime_poly.md
-            - file: trait_downcast.md
             - file: trait_default_impl.md
-            - file: where_clause.md
-            - file: bound_method.md
 
         - file: chap_polymorphism_v_enum.md
           children:
@@ -242,7 +239,6 @@ project:
 
         - file: chap_functions_iv.md
           children:
-            - file: memory_passing_value.md
             - file: closures.md
 
         - file: chap_memory_v_pointers.md
@@ -258,13 +254,10 @@ project:
 
         - file: chap_error_handling_ii_propagation.md
           children:
-            - file: err_prop_manual.md
-            - file: err_prop_auto.md
-
-        - file: chap_error_handling_iii_error_trait.md
-          children:
             - file: error.md
             - file: err_box.md
+            - file: err_prop_manual.md
+            - file: err_prop_auto.md
 
         - file: chap_io_ii_file_system.md
           children:
@@ -281,19 +274,25 @@ project:
             - file: module_path.md
             - file: folder_mod.md
 
-        - file: chap_io_iii_command_line_args.md
-          children:
-            - file: args.md
-            - file: clap.md
-
         - file: chap_testing_i_unit.md
           children:
             - file: test_intro.md
             - file: test_unit.md
             - file: test_running.md
 
+        - file: chap_io_iii_command_line_args.md
+          children:
+            - file: args.md
+            - file: clap.md
+
     - title: Expertise
       children:
+
+        - file: chap_polymorphism_vii_traits.md
+          children:
+            - file: trait_downcast.md
+            - file: where_clause.md
+            - file: bound_method.md
 
         - file: chap_types_xi_tuple_structs.md
           children:
@@ -305,7 +304,7 @@ project:
             - file: builder_pattern.md
             - file: iter.md
 
-        - file: chap_polymorphism_vii_generic_traits.md
+        - file: chap_polymorphism_viii_generic_traits.md
           children:
             - file: gen_methods.md
             - file: gen_traits.md
@@ -386,7 +385,7 @@ project:
             - file: bitwise_and.md
             - file: bitwise_shift.md
 
-        - file: chap_error_handling_iv.md
+        - file: chap_error_handling_iii.md
           children:
             - file: err_msg_alloc.md
             - file: int_overflow.md

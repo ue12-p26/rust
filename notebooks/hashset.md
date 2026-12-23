@@ -11,11 +11,6 @@ kernelspec:
 
 # HashSet
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `HashSet` structure is a *set* that uses a *hashing* algorithm to
 store unique values.
 A *set* is a data structure that stores values using a *hashing*

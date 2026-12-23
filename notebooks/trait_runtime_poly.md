@@ -12,11 +12,6 @@ kernelspec:
 (chp-traits-runtime-poly)=
 # Runtime polymorphism with traits
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 When a type implements a trait, we have the possibility to view this
 type as-is, or as the trait it implements. This property is called
 *polymorphism*. With *polymorphism* we have access to the different

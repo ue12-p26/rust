@@ -11,11 +11,6 @@ kernelspec:
 
 # Error polymorphism
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 By the mean of *polymorphism* we can make error handling quite easy to
 use. The key features we will use to achieve this, are:
 

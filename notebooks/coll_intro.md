@@ -1,8 +1,5 @@
 # Collections overview
 
-:::{warning} To review
-:::
-
 Collections are standard and general purpose data structures provided
 by the *standard library* (i.e.: `std`). We already have seen the
 `Vec` structure. All other collections of the standard library are

@@ -11,11 +11,6 @@ kernelspec:
 
 # Drop
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The [Drop](https://doc.rust-lang.org/std/ops/trait.Drop.html) trait
 is implemented by types that have *resources to free* when an
 instance goes *out of scope*. For instance the `Vec` handles an

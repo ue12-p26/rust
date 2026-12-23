@@ -12,11 +12,6 @@ kernelspec:
 (chp-lifetimes)=
 # Lifetimes
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 ## What is a lifetime?
 
 A *lifetime* is a construct that describes the scope for which a

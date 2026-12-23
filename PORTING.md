@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   acd2596
-subject:  Resolve "Chapter about testing"
+commit:   2f7bac4
+subject:  Correct some typos and remove banners
 date:     2026-12-15
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-sixteenth of a batch (21 commits once 2 more were found freshly
+seventeenth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-89 below. 5 more commits remain queued after
+at a time; see items 78-90 below. 4 more commits remain queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff acd2596..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 2f7bac4..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4585,3 +4585,76 @@ renamed "More about modules":
   impact). `CHANGELOG.md`'s `[1.6.4] - 2026-12-15` / "Test chapters."
   entry — no MyST-side equivalent, noted here only for the historical
   record.
+
+### 90. Chapter reshuffle (Error handling trait/propagation merge, Polymorphism-Traits split off into `Expertise`), `memory_passing_value.md` removed, `usekwd.md` reworked, ~20 `:::{warning} To review` boxes dropped, from `2f7bac4`
+
+Mostly a cleanup commit ("Correct some typos and remove banners"),
+plus one more `main.tex` chapter reshuffle:
+
+- `chap_polymorphism_iv_traits.md` (Proficiency) loses
+  `trait_downcast.md`/`where_clause.md`/`bound_method.md` (keeps
+  `runtime_poly.md`/`trait_runtime_poly.md`/`trait_default_impl.md`).
+  Those three move into a **new** `chap_polymorphism_vii_traits.md`
+  chapter stub, inserted at the very start of `Expertise` (before
+  `chap_types_xi_tuple_structs.md`). Since this new chapter takes the
+  `vii` rank (previously held by `chap_polymorphism_vii_generic_traits.md`),
+  that chapter is renamed (`git mv`) to
+  `chap_polymorphism_viii_generic_traits.md` (title bumped
+  accordingly).
+- `chap_functions_iv.md` (Proficiency) is retitled "Functions (iv) -
+  Closures" and loses `memory_passing_value.md`: upstream deletes
+  `memory_passing_value.tex` entirely (its content — the 3 ways of
+  passing a value: by value/ownership/reference — is superseded by
+  existing content elsewhere, e.g. `passing.md`/`moving.md`/`ref.md`).
+  `notebooks/memory_passing_value.md` removed (`git rm`); no anchor,
+  no inbound cross-references found.
+- `chap_error_handling_ii_propagation.md` and
+  `chap_error_handling_iii_error_trait.md` **merge**: upstream drops
+  the separate `\PrefixedChapter{Error handling}{Error trait}` header
+  entirely and folds `error.tex`/`err_box.tex` into the `Propagation`
+  chapter, *before* `err_prop_manual.tex`/`err_prop_auto.tex`. Mirrored
+  by removing `chap_error_handling_iii_error_trait.md` (`git rm`) and
+  updating `chap_error_handling_ii_propagation.md`'s children to
+  `[error.md, err_box.md, err_prop_manual.md, err_prop_auto.md]`
+  (in that order). The family's remaining member — `Mastery`'s
+  un-prefixed `{}` chapter (`err_msg_alloc.md`/`int_overflow.md`) —
+  shifts rank from `iv` to `iii` (no "Error trait" member left ahead
+  of it): `chap_error_handling_iv.md` → `chap_error_handling_iii.md`.
+- `I/O - Command line arguments` (`args.md`/`clap.md`) moves from
+  *before* `Testing - Unit testing` to *after* it, within
+  `Proficiency` (no rank change for either family — `main.tex` simply
+  reorders them, `\PrefixedChapter{Project}{Modules}` now sits right
+  after `I/O - File system` too, consistent with item 88's already-
+  settled position, no further action needed for that one).
+- `usekwd.md`: `:::{danger} Draft` box dropped (upstream removes
+  `\DRAFT`). The opening example is restructured: previously a
+  `[start]`→`[cont]`→`[stop]` chain starting with a (buggy)
+  `Path("...")` call; now a standalone, non-chained
+  `let p = Path::new("..."); p` cell (**upstream itself fixes the
+  exact `Path("...")` → `Path::new("...")` bug this port had already
+  corrected proactively in item 88** — nice independent confirmation
+  that fix was right) followed by a *fresh* `[start]`/`[stop]` chain
+  for the `use std::path::Path;` example (previously `[cont]`, now
+  `[start]`, since it's no longer chained to the intro cell).
+- ~20 pages (`binaryheap.md`, `box.md`→*In progress* instead of
+  dropped (upstream changes `\TOREVIEW`→`\INPROGRESS` specifically
+  for `box.tex`, mapped to `:::{danger} In progress` /
+  `:class: readiness-inprogress`, precedent: `string.md`),
+  `boxed_trait.md`, `btreemap.md`, `btreeset.md`, `coll_intro.md`,
+  `deref.md`, `drop.md`, `err_box.md`, `err_prop_auto.md`,
+  `err_prop_manual.md`, `error.md`, `file.md`, `fs.md`, `hashmap.md`,
+  `hashset.md`, `lifetimes.md`, `linked_list.md`, `osstr.md`,
+  `path.md`, `runtime_poly.md`, `trait_default_impl.md`,
+  `trait_runtime_poly.md`, `traits_in_fields.md`, `vec_deque.md`)
+  have their `:::{warning} To review` / `:class: readiness-toreview`
+  box dropped entirely (upstream removes the bare `\TOREVIEW` banner
+  from each, with no replacement content — these pages are simply no
+  longer flagged as needing review).
+- `clap.md` keeps its `:::{warning} To review` box but gains a new
+  `:::{danger} TODO` / "Explain clap." box (upstream *adds*
+  `\TODO{Explain clap}` alongside the pre-existing `\TOREVIEW` on
+  `clap.tex` — the only file in this commit where the banner is
+  added to, not removed from).
+- `common` submodule unchanged this commit (no diff). No other
+  `main.tex`/`CHANGELOG.md`/version changes in this commit (it only
+  bumps content, not `CourseVersion`).

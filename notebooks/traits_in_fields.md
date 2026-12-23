@@ -11,11 +11,6 @@ kernelspec:
 
 # Using a trait as field's type
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 It is possible to use a *trait* as a field's type inside a
 structure. This allows to store in this field any object whose type
 implements the trait. To do that we need:

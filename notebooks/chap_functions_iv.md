@@ -1,5 +1,5 @@
 ---
-title: Functions (iv)
+title: Functions (iv) - Closures
 ---
 
 :::{toc}

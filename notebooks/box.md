@@ -11,8 +11,8 @@ kernelspec:
 
 # Box
 
-:::{warning} To review
-:class: readiness-toreview
+:::{danger} In progress
+:class: readiness-inprogress
 
 :::
 

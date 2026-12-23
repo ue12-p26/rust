@@ -11,11 +11,6 @@ kernelspec:
 
 # Default implementation
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 We may define default implementations for trait methods. These
 implementations may be overwritten in types that implement the trait.
 

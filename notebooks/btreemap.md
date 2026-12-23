@@ -11,11 +11,6 @@ kernelspec:
 
 # BTreeMap
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `BTreeMap` is a *B-tree* data structure that stores key/value
 pairs in an ordered way. See {numref}`fig-btreemap`.
 The main features of a `BTreeMap` are:

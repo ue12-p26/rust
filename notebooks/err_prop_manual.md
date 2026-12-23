@@ -11,11 +11,6 @@ kernelspec:
 
 # Manual propagation
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 Errors may be propagated from one function to another using the returned
 value explicitly.
 

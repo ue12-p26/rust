@@ -11,11 +11,6 @@ kernelspec:
 
 # BinaryHeap
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `BinaryHeap` structure is a *max-heap*.
 This type of *binary heap* is used for *priority queues*, since the
 maximum value is always at the root. Popping out the max (i.e.: the

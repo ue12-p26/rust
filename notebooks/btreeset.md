@@ -11,11 +11,6 @@ kernelspec:
 
 # BTreeSet
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `BTreeSet` is a *B-tree* data structure that stores values in an
 ordered way. See {numref}`fig-btreeset`.
 The main features of a `BTreeSet` are:

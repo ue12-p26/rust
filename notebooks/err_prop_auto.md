@@ -11,11 +11,6 @@ kernelspec:
 
 # Automatic propagation
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The *question mark* operator (`?`) is used to easily propagate some
 enumerate values. The action of the operator is to:
 

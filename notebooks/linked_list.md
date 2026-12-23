@@ -11,11 +11,6 @@ kernelspec:
 
 # LinkedList
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `LinkedList` structure is a *doubly-linked* list as shown in
 {numref}`fig-linked-list`.
 It allows appending or removal, in constant time (i.e.: 𝒪(1)), of

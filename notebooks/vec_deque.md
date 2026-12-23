@@ -11,11 +11,6 @@ kernelspec:
 
 # VecDeque
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `VecDeque` (*VECtor Double Ended QUEue*) structure is a
 double-ended queue (see {numref}`fig-vecdeque`).
 

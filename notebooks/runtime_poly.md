@@ -1,11 +1,6 @@
 (chp-runtime-poly)=
 # Runtime polymorphism
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 *Runtime* polymorphism is a mechanism through which an object can be
 viewed in different ways during execution. Objects may be stored as their
 original type or as any view they provide. When required, we test if an

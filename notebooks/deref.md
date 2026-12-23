@@ -11,11 +11,6 @@ kernelspec:
 
 # Deref
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The *dereferencing* operator `*` is used to access the value pointed
 to by a reference. Here is an example from
 [Dereferencing](#chp-deref-op):

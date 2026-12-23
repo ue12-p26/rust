@@ -12,11 +12,6 @@ kernelspec:
 (chp-hashmap)=
 # HashMap
 
-:::{warning} To review
-:class: readiness-toreview
-
-:::
-
 The `HashMap` structure is a *map* that uses a *hashing* algorithm to
 store key/value pairs.
 A *map* is a data structure that stores key/value pairs. Each key has
