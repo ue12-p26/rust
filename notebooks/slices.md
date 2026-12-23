@@ -15,6 +15,9 @@ kernelspec:
 A *slice* is a *reference* to a part of an
 [array](https://doc.rust-lang.org/std/primitive.array.html)-like
 structure.
+*Slices* (a.k.a. *array slices*) are essential to manipulate arrays or
+part of arrays at *runtime*. They are a type of *fat pointer* that
+transport a *size* attached to the *pointer*.
 
 :::{important} The type of a slice
 The type of a *slice* is `&[T]`. `[T]` is itself the type of an array of
@@ -81,6 +84,46 @@ Array slices can be taken from `Vec` objects too:
 ```{code-cell} rust
 let v = vec![-33i8, 5, -14, 10, 55];
 println!("Slice [1..3]: {:?}", &v[1..3]);
+```
+
+## Using array slices in functions
+
+Let us suppose we would like to run the same process on various arrays
+of the same type but of different sizes. Here are examples of such
+arrays we would like to process:
+
+```{code-cell} rust
+:class: seq-start badges border
+
+let a = [2, -1, 4];
+let b = [9, 2];
+let c = [15, -8, 6, 3, 20];
+```
+
+Without slices, if we wanted to write a function to compute the sum of
+the integer contained in these arrays, we could not. We would need to
+write *3 functions*, one for each *different array size*.
+The *array slice* allows us to write one single function that accept
+a slice whose size is only known at *runtime*:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+fn sum(arr: &[i32]) -> i32 {
+  let mut s = 0;
+  for n in arr {
+    s += n
+  }
+  s
+}
+```
+
+Here are the usage of the `sum()` function with the three arrays:
+
+```{code-cell} rust
+:class: seq-stop badges border
+
+(sum(&a[..]), sum(&b[..]), sum(&c[..]))
 ```
 
 ## Slice methods

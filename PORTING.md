@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   614780a
-subject:  Update getter example
+commit:   0d13edb
+subject:  Array slices as function param
 date:     2026-12-07
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the seventh of
+Previously caught up to ff540f0e (2026-11-27). This is the eighth of
 a batch (21 commits once 2 more were found freshly queued upstream on
 2026-12-23) of upstream commits being ported one at a time; see items
-78-80 below. 14 more commits remain queued after this one — the MyST
+78-81 below. 13 more commits remain queued after this one — the MyST
 port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 614780a..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 0d13edb..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4158,3 +4158,13 @@ pitfall does.
 
 `sol_struct.md`'s `distance()` solution: `other: &Point` → `other:
 &Self`, a no-op rename ported as-is.
+
+### 81. `slices.md` gains a "Using array slices in functions" subsection, from `0d13edb`
+
+A new intro sentence ("essential to manipulate arrays... *fat
+pointer*...") is appended to the page's opening paragraph. A new `##
+Using array slices in functions` subsection is inserted right before
+`## Slice methods`, with a runnable example chain motivating slices as
+function parameters: three arrays of different sizes, a generic
+`sum(arr: &[i32]) -> i32` function, and calls to it on slices of all
+three.
