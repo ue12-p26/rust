@@ -1,5 +1,5 @@
 ---
-title: Syntax (iii) - If/let, match & co
+title: Syntax (iii) - Match
 ---
 
 :::{toc}

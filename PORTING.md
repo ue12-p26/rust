@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   f740c18
-subject:  Bump version
+commit:   9376732
+subject:  Change chapter title
 date:     2026-12-07
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the fifth of a
-batch (now 21 commits once 2 more were found freshly queued upstream
-on 2026-12-23) of upstream commits being ported one at a time; see
-item 78 below. 16 more commits remain queued after this one — the
-MyST port is **not** fully caught up to `origin/main` yet.
+Previously caught up to ff540f0e (2026-11-27). This is the sixth of a
+batch (21 commits once 2 more were found freshly queued upstream on
+2026-12-23) of upstream commits being ported one at a time; see items
+78-79 below. 15 more commits remain queued after this one — the MyST
+port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff f740c18..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 9376732..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4112,3 +4112,14 @@ Pure version-bump commit (`CHANGELOG.md` + `main.tex`'s
 `\CourseVersion`), no `.tex` content change. No MyST-side equivalent
 (the port has never tracked this value), noted here only for the
 historical record — same pattern as item 70.
+
+### 79. "Syntax (iii)" chapter retitled "Match" (ex-"If/let, match & co"), from `9376732`
+
+Upstream renames the `match_int.md`/`match_enum.md`/`match_float.md`
+chapter from "If/let, match & co" to plain "Match" — presumably to
+disambiguate it from the separate "Syntax (iv) - If/let & co" chapter
+added in item 75, whose title also starts with "If/let" and was
+likely a source of confusion. Mirrored by retitling
+`chap_syntax_iii_if_let_match.md` to "Syntax (iii) - Match" and
+renaming it (`git mv`) to `chap_syntax_iii_match.md`, per the
+project's filename convention (item 70). Children unchanged.

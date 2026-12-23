@@ -122,7 +122,7 @@ project:
             - file: enum_type.md
             - file: tagged_union.md
 
-        - file: chap_syntax_iii_if_let_match.md
+        - file: chap_syntax_iii_match.md
           children:
             - file: match_int.md
             - file: match_enum.md
