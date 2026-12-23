@@ -146,7 +146,6 @@ project:
         - file: chap_memory_iii_borrowing.md
           children:
             - file: borrowing.md
-            - file: ref.md
             - file: slices.md
 
         - file: chap_functions_ii_methods.md
@@ -183,6 +182,7 @@ project:
         - file: chap_syntax_iv_if_let.md
           children:
             - file: if_let.md
+            - file: ref.md
             - file: while_let.md
 
         - file: chap_types_vi_option_vec.md

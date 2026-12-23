@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   0d13edb
-subject:  Array slices as function param
+commit:   b1b2160
+subject:  Found another example for if let ref
 date:     2026-12-07
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the eighth of
+Previously caught up to ff540f0e (2026-11-27). This is the ninth of
 a batch (21 commits once 2 more were found freshly queued upstream on
 2026-12-23) of upstream commits being ported one at a time; see items
-78-81 below. 13 more commits remain queued after this one — the MyST
+78-82 below. 12 more commits remain queued after this one — the MyST
 port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 0d13edb..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff b1b2160..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4168,3 +4168,29 @@ Using array slices in functions` subsection is inserted right before
 function parameters: three arrays of different sizes, a generic
 `sum(arr: &[i32]) -> i32` function, and calls to it on slices of all
 three.
+
+### 82. `ref.md` moves from "Memory - Borrowing" to "Syntax - If/let & co", content rewritten with a `Point`/`Measure` example, from `b1b2160`
+
+`ref.tex` moves from `\PrefixedChapter{Memory}{Borrowing}` (after
+`borrowing`, before `slices`) to `\PrefixedChapter{Syntax}{If/let \&
+co}` (after `if_let`, before `while_let`). Mirrored in
+`myst-toc.yml`: `ref.md` moves from `chap_memory_iii_borrowing.md`'s
+children to `chap_syntax_iv_if_let.md`'s children, between `if_let.md`
+and `while_let.md`.
+
+The "Usage with variants" section's example is entirely replaced: the
+old `Option<i32>`-based example (`let a = Some(13); if let Some(ref
+n) = a ...`) is swapped for a `Point`/`Measure` enum example that
+better motivates *why* `ref` is needed. New flow: define `Point`
+(derive `Debug`), define `enum Measure { Value(Point), Nil }`, build
+`let a = Measure::Value(Point { x: 1.2, y: 3.5 })`, then show — as a
+`skip-execution`/`disabled` block, matching upstream's `[disable]`
+exactly, since this snippet is a genuine compile error (`a` partially
+moved, then used) — the naive `if let Measure::Value(p) = a {...}
+println!("{a:?}")` that would move `Point` out of `a`, followed by the
+working `ref`-based fix doing the same but keeping `a` usable
+afterward. The `:::{important}` box is reworded from `let Some`-
+specific language to the more general `if let MyVariant(v) = x`
+phrasing. "Mutable reference" is similarly reworked to mutate a
+`Measure::Value(Point)` in place (`p.x += 2.0; p.y -= 3.0;`) instead
+of a bare `Option<i32>`.
