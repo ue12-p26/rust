@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   627f04d
-subject:  Resolve "Explain module folder"
-date:     2026-12-14
+commit:   acd2596
+subject:  Resolve "Chapter about testing"
+date:     2026-12-15
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-fifteenth of a batch (21 commits once 2 more were found freshly
+sixteenth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-88 below. 6 more commits remain queued after
+at a time; see items 78-89 below. 5 more commits remain queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 627f04d..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff acd2596..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4525,3 +4525,63 @@ renamed "More about modules":
   `d276369`→`97c2f53` (build-tooling only, no content impact).
   `CHANGELOG.md`'s `[1.6.3] - 2026-12-14` / "Module chapters." entry —
   no MyST-side equivalent, noted here only for the historical record.
+
+### 89. `test_intro.md`/`test_unit.md`/`test_running.md` fully written (replacing `\DRAFT`/stub content), from `acd2596`
+
+- `test_intro.md`: retitled "Organizing tests" → "Introduction to
+  Rust tests"; the `:::{danger} Draft` box and bare 2-bullet list are
+  replaced with real content: intro paragraphs (why testing matters,
+  Rust's built-in framework), a `### Two kinds of tests` 2-bullet
+  list, then full `## Unit tests` and `## Integration tests` sections
+  — the latter links to the new
+  [Integration testing](#chp-integration-testing) chapter anchor
+  (upstream adds `\label{chp:IntegrationTesting}` to that
+  `PrefixedChapter` line in `main.tex`; mirrored by adding
+  `(chp-integration-testing)=` to `chap_testing_ii_integration.md`,
+  the chapter stub created in item 87/88's Testing split).
+- `test_unit.md`: `:::{danger} Draft` box dropped; fully restructured
+  into `## The test module`, `## The test function` (`add()` +
+  `#[cfg(test)] mod tests` example, both `[disable]`-tagged → ported
+  as `:tags: [skip-execution]`/`:class: disabled` rust cells, plus a
+  new `:::{important} Test rules` 5-bullet box), `## Assertion
+  macros` (new `(chp-assert-macros)=` anchor for `test_unit.md` itself
+  to link back to from `## The test function`'s "see Assertion
+  macros" mention — mirrors upstream's `\label{chp:AssertMacros}` on
+  `test_unit.tex`'s own `\subsection{Assertion macros}`), `##
+  Testing private code`, `## Testing a panic` (`#[should_panic]`,
+  plus the "message substring match" variant), and `## Testing a
+  Result` (links the already-plain-link-only
+  [Question Mark Operator](https://doc.rust-lang.org/stable/book/ch09-02-recoverable-errors-with-result.html#the--operator-shortcut),
+  precedent: `thread_module.md`). All the old ad-hoc test examples
+  (several `#[test]` fns bundled in one `mod tests` block) are
+  replaced by upstream's cleaner, more focused one-example-per-concept
+  structure.
+- `test_running.md`: `:::{danger} Draft` box dropped; the old
+  "plain run" / disabled-only command list is replaced with a real,
+  *live* `cargo init --bin foo` project (bash kernel, `seq-start`
+  through `seq-stop` chain: init+`eza`+`cd`, hidden heredoc writing
+  `src/main.rs` with 4 real `#[test]` functions, `bat` to display it,
+  then `cargo test`, `cargo test add_opposites` under a new `##
+  Filtering tests by name`, `cargo test -- --help | head -n 20` /
+  `cargo test -- --test-threads=1` / `cargo test -- --show-output`
+  under `## Passing arguments to the test application` with
+  `###`-level sub-headings) — all actually executed and showing real
+  pass/fail output, a first for this page. The final `## Ignoring
+  tests` section keeps the `#[ignore]`-attribute Rust snippet as a
+  plain non-executed ` ```rust ` fence (upstream tags it `[disable]`,
+  but since this is a **bash**-kernel page, a Rust snippet can never
+  execute regardless of the tag — confirmed by the pre-existing,
+  unmodified-by-this-commit precedent for this exact snippet, which
+  already used a plain fence before this edit) and
+  `cargo test -- --ignored` as a genuinely disabled
+  (`:tags: [skip-execution]`/`:class: disabled`) *bash* cell (same
+  language as the page's kernel, so the disabled-badge styling
+  applies normally here, unlike the Rust snippet).
+- `main.tex`'s `\label{chp:IntegrationTesting}` addition (see above)
+  and `CourseVersion` bump `1.6.3`→`1.6.4` — the latter has no
+  MyST-side equivalent, noted here only for the historical record.
+  `common` submodule bumped `97c2f53`→`f2a8945` (LaTeX styling for
+  the new `nocode` minted option, build-tooling only, no content
+  impact). `CHANGELOG.md`'s `[1.6.4] - 2026-12-15` / "Test chapters."
+  entry — no MyST-side equivalent, noted here only for the historical
+  record.
