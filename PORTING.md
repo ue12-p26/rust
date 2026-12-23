@@ -64,19 +64,19 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   9376732
-subject:  Change chapter title
+commit:   614780a
+subject:  Update getter example
 date:     2026-12-07
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the sixth of a
-batch (21 commits once 2 more were found freshly queued upstream on
+Previously caught up to ff540f0e (2026-11-27). This is the seventh of
+a batch (21 commits once 2 more were found freshly queued upstream on
 2026-12-23) of upstream commits being ported one at a time; see items
-78-79 below. 15 more commits remain queued after this one — the MyST
+78-80 below. 14 more commits remain queued after this one — the MyST
 port is **not** fully caught up to `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 9376732..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 614780a..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4123,3 +4123,38 @@ likely a source of confusion. Mirrored by retitling
 `chap_syntax_iii_if_let_match.md` to "Syntax (iii) - Match" and
 renaming it (`git mv`) to `chap_syntax_iii_match.md`, per the
 project's filename convention (item 70). Children unchanged.
+
+### 80. `getter_methods.md` gains "Naming"/"Writing a getter method"/"Encapsulation" subsections, `sol_struct.md` tweak, from `614780a`
+
+`getter_methods.md` (ex-flat page, no subheadings) is split into two
+new `##` subsections, "Naming a getter method" and "Writing a getter
+method", around its existing content (minor wording tweak: "for a
+field named `size`" → "for a non-boolean field (here we take the
+example of field named `size`)"). A new `:::{important} Visibility &
+privacy` box is inserted right after the intro bullet list, linking to
+[Module keyword](#chp-mod-kwd) (`\autoref{chp:ModKwd}`). The existing
+runnable example is renamed `Rect`/`r` → `Point`/`p` (freeing up
+`Rect` for the new section below).
+
+A new "Encapsulation" `##` subsection is appended with its own
+runnable example chain: a flat `Rect{x,y,width,height}` with a
+constructor and getters, then — after a `:clear` — a fresh `Point`
+type (with its own constructor+getters) is introduced and `Rect` is
+redefined to hold a nested `p: Point` field instead of flat `x`/`y`,
+with its constructor and getters updated to delegate to `p`, showing
+that external code calling `Rect::new()`/`r.x()`/etc. is unaffected by
+the internal change. Ends with a `:::{tip} Publish the essential` box,
+linking twice to the new
+[API](https://en.wikipedia.org/wiki/API) macro (`\API`, added to
+`alias.sty` by this commit's `common` submodule bump, `9d8d81b` →
+`0f52e08`). The `:clear` placement here matters: it sits right before
+the second `Point`/`Rect` redefinition chain, which reuses the same
+method names (`x`/`y`/`width`/`height`) as the first `Rect` chain —
+without it, this would hit the same stale-`impl`-method-body bug
+found while porting `ratatui_crate.md` in item 77
+([[project-evcxr-clear-dep-race]]); there is no `:dep` on this page,
+so the `:clear`-race itself doesn't apply here, only the shadowing
+pitfall does.
+
+`sol_struct.md`'s `distance()` solution: `other: &Point` → `other:
+&Self`, a no-op rename ported as-is.

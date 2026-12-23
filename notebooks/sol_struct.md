@@ -54,7 +54,7 @@ instance (`other`):
 :class: seq-cont badges border
 
 impl Point {
-  fn distance(&self, other: &Point) -> i32 {
+  fn distance(&self, other: &Self) -> i32 {
     let dx = self.x - other.x;
     let dy = self.y - other.y;
     (if dx < 0 {-dx} else {dx}) + (if dy < 0 {-dy} else {dy})
