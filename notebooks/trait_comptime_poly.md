@@ -213,7 +213,7 @@ fn print_info(x: impl Surface + Perimeter) {
 Here is a usage with a `Rectangle` object:
 
 ```{code-cell} rust
-:class: seq-cont badges border
+:class: seq-stop badges border
 
 let rect = Rectangle { width: 1.24, height: 2.78 };
 print_info(rect);
@@ -221,51 +221,91 @@ print_info(rect);
 
 ## Returning a trait
 
-We may write a function that returns a trait using the `impl` notation.
-Let us first define a new trait `Homothety` to scale a figure:
+Returning a trait using the *compile-time* keyword `impl` is not of
+great interest, because the concrete type depends only the function's
+code and will be inferred at compile-time.
+
+*Writing a factory method* with compile-time traits is thus not
+possible, as we are going to see in an example.
+
+Let us suppose we have the following structures:
 
 ```{code-cell} rust
-:class: seq-cont badges border
+:tags: [remove-cell]
 
-trait Homothety {
-  fn scale(&mut self, factor: f64);
+:clear
+```
+
+```{code-cell} rust
+:class: seq-start badges border
+
+struct Cat {
+}
+
+struct Dog {
 }
 ```
 
-Then we implement this trait for Rectangle:
+An a trait `Animal`:
 
 ```{code-cell} rust
 :class: seq-cont badges border
 
-impl Homothety for Rectangle {
-  fn scale(&mut self, factor: f64) {
-    self.width *= factor;
-    self.height *= factor;
+trait Animal {
+  fn speak(&self);
+}
+```
+
+We can implement the trait both structures:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+impl Animal for Cat {
+  fn speak(&self) {
+    println!("Meow!");
+  }
+}
+
+impl Animal for Dog {
+  fn speak(&self) {
+    println!("Woof!");
   }
 }
 ```
 
-And we define a function `double()` that takes an object and double its
-size. It then returns the modified object:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn double(mut s: impl Homothety + Surface + Perimeter
-  ) -> impl Homothety + Surface + Perimeter {
-  s.scale(2.0);
-  s
-}
-```
-
-Here is an example of usage with a `Rectangle` object:
+But if we try to write a *factory method* to build either one or the
+other, the compiler fails, arguing that only one type can be returned
+by the function:
 
 ```{code-cell} rust
 :class: seq-stop badges border
+:tags: [raises-exception]
 
-{
-  let rect = Rectangle { width: 1.24, height: 2.78 };
-  let s = double(rect);
-  print_info(s);
+fn make_animal(dog: bool) -> impl Animal {
+  if dog {
+    Dog {}
+  } else {
+    Cat {}
+  }
 }
 ```
+
+:::{important} Compile-time keyword impl
+The `impl` implies a resolution of the concrete type at compile time.
+This means that the compiler replaces it by a concrete type at the
+point of usage.
+While an `impl` parameter is resolved at the point of usage of the
+function, a `impl` return type is resolved at the definition of the
+function.
+Here the first part of the `if` statement returns a `Dog`, which makes
+the compiler decide that `impl Animal` is in fact a `Dog`.
+Then the `else` part returns a `Cat`, which comes in contradiction
+with the return type fixed to `Dog`.
+:::
+
+:::{tip} Runtime polymorphism with traits
+The compiler advises us to use `Box<dyn Animal>` instead of `impl
+Animal`. This is called runtime polymorphism and will be treated in
+[Traits runtime polymorphism](#chp-traits-runtime-poly).
+:::

@@ -10,13 +10,22 @@ kernelspec:
 ---
 
 (chp-moving)=
-# Moving
+# Moving of non-copyable types
 
 Every type that *cannot be copied* is *moved*. In particular, any
 *custom type* (e.g.: `struct`, `enum`) for which we do not implement
 `Copy` is moved. Most of *custom types* do not implement the `Copy`
-trait. The reasons for not implementing the `Copy` trait for a
-*custom type* are:
+trait.
+
+### The first reason
+
+Is because they do not need it. A `Clone` implementation and the
+*explicit* use of `clone()` is often enough to handle a custom type.
+
+### The second reason
+
+Is that some custom types *cannot* implement `Copy`, for any of the
+following reasons:
 
 - The custom contains at least one field/type that does not implement
   the `Copy` trait.

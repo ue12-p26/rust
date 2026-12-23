@@ -38,7 +38,7 @@ are the most common, for a non-boolean field (here we take the
 example of field named `size`):
 
 - `get_size()`.
-- `size()`: this form seem to have a strong preference in the Rust
+- `size()`: this form seem to have a *strong preference* in the Rust
   community.
 
 The *boolean* fields are a exception, and we choose different method

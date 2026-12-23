@@ -14,9 +14,3 @@ In both cases:
   object.
 - A *copy* of the stack memory is made (though optimizations may
   squeeze that).
-
-:::{danger} TODO
-:class: readiness-todo
-
-Add exercise.
-:::

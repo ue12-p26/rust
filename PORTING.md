@@ -64,19 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   a6685df
-subject:  Resolve "Corrections after class 08.12.2026"
-date:     2026-12-10
+commit:   b98f1d7
+subject:  Resolve "Corrections after class 10.12.2026"
+date:     2026-12-11
 ```
 
-Previously caught up to ff540f0e (2026-11-27). This is the twelfth
-of a batch (21 commits once 2 more were found freshly queued upstream
-on 2026-12-23) of upstream commits being ported one at a time; see
-items 78-85 below. 9 more commits remain queued after this one — the
-MyST port is **not** fully caught up to `origin/main` yet.
+Previously caught up to ff540f0e (2026-11-27). This is the
+thirteenth of a batch (21 commits once 2 more were found freshly
+queued upstream on 2026-12-23) of upstream commits being ported one
+at a time; see items 78-86 below. 8 more commits remain queued after
+this one — the MyST port is **not** fully caught up to
+`origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff a6685df..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff b98f1d7..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4259,3 +4260,79 @@ and 78.
   convention).
 - `CourseVersion` bumps `1.6.1` → `1.6.2` in the same commit — no
   MyST-side equivalent, noted here only for the historical record.
+
+### 86. `copying.md` splits into `copyable.md`/`copy_custom.md`, `trait_bounds.md`/`trait_comptime_poly.md` "Returning a trait" reworked, genuine upstream bug fixed in `moving.md`, several smaller corrections, from `b98f1d7`
+
+- **`copying.md` splits** into two files, mirroring
+  `copying.tex`→`copy_custom.tex` (renamed, trimmed to just "Copy of
+  a custom type") + new `copyable.tex` (just "Copyable types", no
+  code). Mirrored as `git mv copying.md copy_custom.md` + new
+  `copyable.md`, each with a fresh anchor (`chp-copyable`/
+  `chp-copy-custom` — the old `chp-copying` anchor had no inbound
+  references anywhere in the port, same as upstream's orphaned
+  `chp:Copying` label, so it's simply dropped). Reordered in
+  `myst-toc.yml`: `copyable.md` now sits where `copying.md` used to
+  (right after `passing.md`, before `moving.md`), and `copy_custom.md`
+  moves after `moving.md`, before `cloning.md` — matching
+  `main.tex`'s new `\subfile` order exactly.
+- **Genuine upstream bug fixed in `moving.md`/`moving.tex`**: the
+  commit's intended rewrite (adding a `\paragraph{The first reason}`
+  explaining *why* custom types often skip `Copy` even when they
+  *could* implement it) left behind garbled, duplicated text: "Some
+  custom types *cannot* implement The reasons for not implementing
+  the `Copy` trait for a custom type are:" — a sentence fragment
+  pasted on top of unremoved leftover text from the pre-edit version,
+  clearly not intentional (unambiguous: the second half, "The reasons
+  for... are:", is verbatim the old intro sentence that should have
+  been deleted once superseded by the new structure). Fixed by
+  completing the obviously-intended parallel structure: `### The
+  first reason` (unchanged) + new `### The second reason` ("is that
+  some custom types *cannot* implement `Copy`, for any of the
+  following reasons:") introducing the pre-existing bullet list.
+  Title also changes "Moving" → "Moving of non-copyable types".
+- **`trait_bounds.md`**: the "Returning a trait" subsection
+  (`Homothety` trait + `double()`) is removed entirely; the chain now
+  ends (`seq-stop`) right after the `print_info(rect)` call.
+- **`trait_comptime_poly.md`**: its own "Returning a trait" subsection
+  is *not* removed but entirely rewritten with a new `Cat`/`Dog`/
+  `Animal` example demonstrating *why* a compile-time `impl Trait`
+  return type cannot support returning different concrete types
+  depending on a runtime condition (a genuine `rustc` type-mismatch
+  error). The final `make_animal()` cell is a real compile error by
+  design — upstream tags it `[stop]` (not `[disable]`), meaning its
+  own `ccrun` pipeline captures and displays the actual compiler
+  error as output, which is the whole point of the example. Ported as
+  a *live*, executed cell tagged `:tags: [raises-exception]` (the
+  project's existing convention for cells whose failure is the
+  intended pedagogical output, e.g. runtime panics — verified it
+  applies equally to a compile-time error under `evcxr`/Jupyter: any
+  non-zero-status cell execution is captured the same way, regardless
+  of whether the failure came from a panic or a compile diagnostic),
+  rather than `skip-execution`/`disabled` (which would have hidden
+  the actual error output upstream clearly wants shown). Two new
+  boxes (`:::{important} Compile-time keyword impl` and `:::{tip}
+  Runtime polymorphism with traits`) ported as-is, the latter linking
+  to [Traits runtime polymorphism](#chp-traits-runtime-poly)
+  (`\autoref{chp:TraitsRuntimePoly}`).
+- `enum_methods.md`: `is_black()`'s body changes from
+  `[Suit::Club, Suit::Spade].contains(self)` to an equivalent `match`
+  expression — purely stylistic, ported as-is.
+- `getter_methods.md`: one word, "strong preference" → *strong
+  preference* (added emphasis), ported as-is.
+- `builder_setters.md`: intro paragraph restructured into four new
+  `###` subsections (`Default values`/`The builder setters`/`The
+  naming of builder setters`/`The idea is to chain`, `\paragraph{}`
+  per item 8's convention) plus a new naming-convention bullet list
+  (`foo()` vs `with_foo()`). As in item 85's `env_install.md`/
+  `ref.md` cases, some of these headings read as grammatical
+  continuations of their heading text in the original LaTeX (where
+  `\paragraph{}` flows directly into the following sentence) — ported
+  with light smoothing where it was a one-word fix (e.g. "Default
+  values" → "In constructors, default values are thus very useful…"),
+  left as closely-literal continuations otherwise, consistent with
+  how `\paragraph{}` is generally handled in this port.
+- `slices.md`'s "Using array slices in functions" section (added in
+  item 81) is extended: before introducing the generic `sum()`
+  function, three concrete `sum_2()`/`sum_3()`/`sum_5()` functions are
+  now shown first, demonstrating the problem (one function per array
+  size) that the generic slice-based `sum()` solves.

@@ -45,7 +45,10 @@ returns `true` for black color cards (i.e.: clubs and spades):
 
 impl Suit {
   fn is_black(&self) -> bool {
-    [Suit::Club, Suit::Spade].contains(self)
+    match self {
+      Suit::Club | Suit::Spade => true,
+      _ => false,
+    }
   }
 }
 ```

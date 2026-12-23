@@ -181,59 +181,10 @@ fn print_info<T: Surface + Perimeter>(x: T) {
 Here is a usage on a `Rectangle` object:
 
 ```{code-cell} rust
-:class: seq-cont badges border
+:class: seq-stop badges border
 
 let rect = Rectangle {width: 1.24, height: 2.78};
 print_info(rect);
-```
-
-## Returning a trait
-
-As we have done with the `impl` notation, we may write a function that
-returns a trait. Let us first define a new trait `Homothety` to scale
-a figure:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-trait Homothety {
-  fn scale(&mut self, factor: f64);
-}
-```
-
-Then we implement this trait for Rectangle:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-impl Homothety for Rectangle {
-  fn scale(&mut self, factor: f64) {
-    self.width *= factor;
-    self.height *= factor;
-  }
-}
-```
-
-And we define a function `double()` that takes an object and double its
-size. It then returns the modified object:
-
-```{code-cell} rust
-:class: seq-cont badges border
-
-fn double<T: Homothety + Surface + Perimeter>(mut s: T) -> T {
-  s.scale(2.0);
-  s
-}
-```
-
-Here is an example of usage with a `Rectangle` object:
-
-```{code-cell} rust
-:class: seq-stop badges border
-
-let rect = Rectangle { width: 1.24, height: 2.78 };
-let s = double(rect);
-print_info(s);
 ```
 
 :::{exercise} Travel time (★★☆☆☆)

@@ -132,8 +132,9 @@ project:
           children:
             - file: ownership.md
             - file: passing.md
-            - file: copying.md
+            - file: copyable.md
             - file: moving.md
+            - file: copy_custom.md
             - file: cloning.md
             - file: returning.md
 

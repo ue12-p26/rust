@@ -93,11 +93,41 @@ let b = [9, 2];
 let c = [15, -8, 6, 3, 20];
 ```
 
-Without slices, if we wanted to write a function to compute the sum of
-the integer contained in these arrays, we could not. We would need to
-write *3 functions*, one for each *different array size*.
-The *array slice* allows us to write one single function that accept
-a slice whose size is only known at *runtime*:
+Each array having a *different size*, we have to write a *different
+function* for each array:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+fn sum_2(arr: &[i32;2]) -> i32 {
+  let mut s = 0;
+  for n in arr { s += n }
+  s
+}
+
+fn sum_3(arr: &[i32;3]) -> i32 {
+  let mut s = 0;
+  for n in arr { s += n }
+  s
+}
+
+fn sum_5(arr: &[i32;5]) -> i32 {
+  let mut s = 0;
+  for n in arr { s += n }
+  s
+}
+```
+
+We use each dedicated function with the right array size:
+
+```{code-cell} rust
+:class: seq-cont badges border
+
+(sum_3(&a), sum_2(&b), sum_5(&c))
+```
+
+Fortunately, the *array slice* allows us to write *one single
+function* that accept a slice whose size is only known at *runtime*:
 
 ```{code-cell} rust
 :class: seq-cont badges border
