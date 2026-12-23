@@ -315,7 +315,7 @@ math::double(5)
 :::{note} Keywords crate and super
 The keywords `crate` and `super` allow to load modules from the
 crate's root or from the same folder, when inside a module file. We
-will see them in [Sub-modules](#chp-sub-modules).
+will see them in [Module path](#chp-module-path).
 :::
 
 ## Use keyword

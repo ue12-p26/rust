@@ -64,20 +64,20 @@ This porting wave was made against:
 
 ```
 upstream: git@gitlab.com:cnrgh/teaching/rust-class.git
-commit:   8551dcd
-subject:  Resolve "Chapter about Result"
-date:     2026-12-11
+commit:   627f04d
+subject:  Resolve "Explain module folder"
+date:     2026-12-14
 ```
 
 Previously caught up to ff540f0e (2026-11-27). This is the
-fourteenth of a batch (21 commits once 2 more were found freshly
+fifteenth of a batch (21 commits once 2 more were found freshly
 queued upstream on 2026-12-23) of upstream commits being ported one
-at a time; see items 78-87 below. 7 more commits remain queued after
+at a time; see items 78-88 below. 6 more commits remain queued after
 this one — the MyST port is **not** fully caught up to
 `origin/main` yet.
 
 When resuming, fetch upstream and use
-`git -C <repo> diff 8551dcd..<new-ref> -- <foo>.tex` per file to identify
+`git -C <repo> diff 627f04d..<new-ref> -- <foo>.tex` per file to identify
 the deltas to port into the matching `<foo>.md`.
 
 **The `common` submodule must also be kept current.** `upstream-tex`
@@ -4436,3 +4436,92 @@ updated to match its new numeral):
 - `CHANGELOG.md`'s "Complete Result chapter." entry under
   `[Unreleased] / Changed` — no MyST-side equivalent, noted here only
   for the historical record.
+
+### 88. New `Project (ii) - Modules` chapter (Mod/Use keywords, Module path, rewritten Folder module), `sub_mod.md` superseded and removed, from `627f04d`
+
+Upstream's issue "Explain module folder" splits the old, mostly-draft
+`Modules` chapter (previously the first chapter of `Mastery`:
+`module.tex`/`folder_mod.tex`/`sub_mod.tex`) into a properly-written
+chapter now positioned in `Proficiency` (right after `I/O - File
+system`, before `I/O - Command line arguments`), while the old
+`Mastery` slot keeps only `repub_mod.tex`/`mult_crates.tex` and is
+renamed "More about modules":
+
+- `chap_project_ii_modules.md` (title `Project (ii) - Modules`) is a
+  *new* chapter stub, taking over the `ii` rank (the family's
+  previous `ii` holder is renumbered, see below); its children are
+  `module.md`, `modkwd.md` (new), `usekwd.md` (new), `module_path.md`
+  (new), `folder_mod.md` (rewritten).
+- The former `chap_project_ii_modules.md` is renamed (`git mv`) to
+  `chap_project_iii_more_modules.md` (title `Project (iii) - More
+  about modules`, mirroring upstream dropping the `\label{chp:Modules}`
+  label from that `PrefixedChapter`), trimmed to just
+  `repub_mod.md`/`mult_crates.md` as children (`module.md`/
+  `folder_mod.md`/`sub_mod.md` move out).
+- `module.md`: anchor changes `(chp-mod-kwd)=` → `(chp-module)=`
+  (upstream relabels `module.tex`'s `\label{chp:ModKwd}` to
+  `\label{chp:Module}`, moving the `chp:ModKwd` label to the new
+  `modkwd.tex`). Content is fully rewritten: the old `:::{danger}
+  Draft`/2 TODO boxes are replaced with a real intro paragraph
+  (module = namespace of grouped items), a `### A module can be`
+  3-bullet list, and a new `## Visibility` section (2-bullet list on
+  private-by-default / explicit `pub`).
+- New `notebooks/modkwd.md` ("Mod keyword", rust kernel, live):
+  carries the `(chp-mod-kwd)=` anchor that `getter_methods.md`
+  already links to (link unaffected, same anchor slug, new target
+  page) — `## Defining a module` (`mod math {...}` + `math::add()`
+  call, `:::{important} pub keyword` box) and `## Private items`
+  (removing `pub` → genuine compile error, ported as a standalone
+  `:tags: [raises-exception]` cell, no `seq-*` class, per upstream's
+  untagged `\begin{minted}{rust}` convention for a non-chained
+  example — precedent: `result.md`'s `unwrap()`/`expect()` panic
+  cells).
+- New `notebooks/usekwd.md` ("Use keyword", rust kernel, live, keeps
+  upstream's `\DRAFT` as a `:::{danger} Draft` box): `use` keyword
+  basics, two `Path`/`PathBuf` examples. **Genuine upstream bug
+  fixed**: upstream's `.tex` writes `std::path::Path("...")` (calling
+  `Path` as a tuple-struct constructor) three times, which does not
+  compile — `Path` is a DST constructed via `Path::new()`. Since
+  these cells are tagged `[start]`/`[stop]` (meaning they are meant
+  to compile and run, not fail), fixed to `Path::new("...")` in all
+  three occurrences.
+- New `notebooks/module_path.md` ("Module path", **bash kernel**,
+  anchor `(chp-module-path)=`): mixes real bash file-creation/display
+  cells (`mygreetings.rs`) with illustrative Rust snippets (`mod`/
+  `use`/`super`/`crate` keyword usage) — the Rust snippets are
+  rendered as plain non-executed ` ```rust ` fences with an explicit
+  "pure Rust snippet, not executed under the bash kernel of this
+  page" note, mirroring the project's existing precedent for mixed
+  bash+Rust pages (`project.md`'s "Internal module" section, itself
+  untouched by this commit). Covers `## For an external crate`
+  (module paths for crates like `ratatui`, hyphen→underscore crate
+  names) and `## Inside a project` with `### Super namespace` /
+  `### Crate level` subsections.
+- `notebooks/folder_mod.md` is substantially rewritten to match the
+  new `folder_mod.tex` (drops the old `cargo new`/`math` example
+  entirely): `## Entry point file` (text-only, `foo.rs` vs
+  `foo/mod.rs` forms) and `## Example` (new `mygreetings`/`hello.rs`
+  folder-module demo, live bash cells creating+displaying the files,
+  ending with a non-executed illustrative `fn main()` Rust snippet,
+  consistent with the `module_path.md` convention above) and `##
+  Nested folder modules` (`:::{tip} crate & super` box linking to the
+  new [Module path](#chp-module-path) chapter). The page's `:::{danger}
+  Draft` box is dropped (upstream removes `\DRAFT` from
+  `folder_mod.tex`).
+- `notebooks/sub_mod.md` is **removed** (`git rm`): its entire content
+  was a `\DRAFT`/all-`\TODO` placeholder (explain `mod`+`pub`,
+  explain `super::`/`crate::`, explain sub-module visibility) that is
+  now properly covered by `modkwd.md` and `module_path.md`'s new
+  content; upstream deletes `sub_mod.tex` entirely as part of this
+  same commit. `project.md`'s one cross-reference to the old
+  `[Sub-modules](#chp-sub-modules)` anchor is updated to point to
+  `[Module path](#chp-module-path)` instead (the `crate`/`super`
+  keywords are now explained there).
+- `main.tex`/`rustalias.sty`/`match_int.tex`/`.gitignore` changes
+  (new `\KwdMod`/`\KwdUse`/`\KwdMatch`/`\KwdPub`/`\KwdCrate` LaTeX
+  macros, hyperlinking `\module`/`\crate`, `\Match` renamed to
+  `\KwdMatch`, a `*.run.xml` gitignore entry) are LaTeX-build-only,
+  no MyST-side action needed. `common` submodule bumped
+  `d276369`→`97c2f53` (build-tooling only, no content impact).
+  `CHANGELOG.md`'s `[1.6.3] - 2026-12-14` / "Module chapters." entry —
+  no MyST-side equivalent, noted here only for the historical record.

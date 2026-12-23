@@ -273,6 +273,14 @@ project:
             - file: fs.md
             - file: file.md
 
+        - file: chap_project_ii_modules.md
+          children:
+            - file: module.md
+            - file: modkwd.md
+            - file: usekwd.md
+            - file: module_path.md
+            - file: folder_mod.md
+
         - file: chap_io_iii_command_line_args.md
           children:
             - file: args.md
@@ -358,11 +366,8 @@ project:
     - title: Mastery
       children:
 
-        - file: chap_project_ii_modules.md
+        - file: chap_project_iii_more_modules.md
           children:
-            - file: module.md
-            - file: folder_mod.md
-            - file: sub_mod.md
             - file: repub_mod.md
             - file: mult_crates.md
 
